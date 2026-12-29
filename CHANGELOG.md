@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - Coexistence, Layering & Performance Fixes (2026-12-29)
+
+### Fixed & Optimized
+- **Maps Forever Pack Hook (`DungeonData.lua`):** Chained `_G.MapsForever_RegisterPackDungeons` and added `_G.MapsForeverPackPayload` replay so optional pack dungeons load reliably regardless of load order.
+- **Layering & Coexistence (`Options.lua`, `Core.lua`, `WorldMap.lua`):** Moved the settings window from `HIGH` to `MEDIUM` strata with a delayed map `Raise()` so the map always opens cleanly above settings, removed false overlap warnings against paused **Arsenal Forever** / **Spot Forever**, and added combat-lockdown guards on `HideUIPanel`.
+- **Performance & UI Polish (`GatherData.lua`, `WorldMap.lua`, `Options.lua`, `Minimap.lua`):** Unregistered login event after startup, tightened `GatherData`/`WorldMap`/`Nodes` caching and wheel behavior, fixed single-Esc closing on the MapPack popup, refreshed `O:Show()` state live, and enabled `TRILINEAR` texture filtering.
+
 ## 1.0.0 - Initial standalone release (2026-12-28)
 
 Standalone unified map addon for *World of Warcraft: Forever* (`Interface: 16001`) combining a borderless floating **World Map**, **33 Open-World Caves & Mines** (40 floors), **21 Dungeon & Raid Maps** (54 floors), and a local **Gathering Nodes** database & auto-recorder.
