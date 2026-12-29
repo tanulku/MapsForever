@@ -4,7 +4,7 @@
 -- & vehicles, corpse marker, and native UnitPositionFrame with an integrated
 -- floor-by-floor Dungeon Maps & Open-World Cave Maps (DungeonData.lua + CaveData.lua +
 -- DungeonRenderer.lua). Completely isolated from Blizzard's WorldMapFrame (M)
--- and BattlefieldMapFrame. Resizable (260-960 px), draggable, opacity-adjustable
+-- and BattlefieldMapFrame. Resizable (260-440 px), draggable, opacity-adjustable
 -- (10%-100%), and zero CPU / zero events while closed (unless dungeon auto-open
 -- is opted in).
 
@@ -15,7 +15,7 @@ ns.WorldMap = WM
 local F = {}
 
 local CFG = {
-  MIN_W = 260, MAX_W = 960, W_STEP = 40, DEFAULT_W = 480,
+  MIN_W = 260, MAX_W = 440, W_STEP = 40, DEFAULT_W = 440,
   MIN_ALPHA = 0.10, MAX_ALPHA = 1.00, ALPHA_STEP = 0.05,
   HEADER_H = 24, HEADER_FADE_IN = 0.16, HEADER_FADE_OUT = 0.25,
   DEFAULT_ASPECT = 668 / 1002,
@@ -612,6 +612,9 @@ local dungeonCallbacks = {
     activeFloor = f
     if RenderActiveDungeon then RenderActiveDungeon() end
   end,
+  onSelectDungeon = function(dungeonId)
+    if dungeonId and WM.ShowDungeon then WM:ShowDungeon(dungeonId, 1) end
+  end,
   onToggleBoss = function(bossName)
     if WM.ToggleBossDefeated then WM:ToggleBossDefeated(bossName) end
   end,
@@ -992,7 +995,6 @@ end
 
 local function RenderEntranceList(entries, cw, ch, iconSize)
   if not (mapCanvas and entries and #entries > 0 and cw > 0 and ch > 0) then return 0 end
-
   local size = iconSize or math.max(18, math.min(30, math.floor(cw * 0.040)))
   local used = 0
   for _, entry in ipairs(entries) do

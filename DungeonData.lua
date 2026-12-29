@@ -1,5 +1,5 @@
--- MapsForever - DungeonData: Catalog of Classic Dungeons (20), WoW Forever Dungeons (9),
--- and Live Raids (3), with floor schematics, real subzone match keywords,
+-- MapsForever - DungeonData: Catalog of Classic Dungeons (19), the City of
+-- Dalaran, and Onyxia's Lair, with floor schematics, real subzone match keywords,
 -- entrances/stairways, and ordered boss markers.
 -- Every floor exposes texture = nil, hasTexture = false as a clean drop-in hook for
 -- future custom .blp/.tga artwork without ever showing a missing-texture square.
@@ -25,7 +25,7 @@ local LIST = {
     floors = {
       {
         name = "The Chasm",
-        tiles = { 449736, 449740, 449741, 449742, 449743, 449744, 449745, 449746, 449747, 449737, 449738, 449739 },
+        tileBase = "Interface\\WorldMap\\Ragefire\\Ragefire1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -57,7 +57,7 @@ local LIST = {
     floors = {
       {
         name = "Wailing Caverns",
-        tiles = { 448454, 448458, 448459, 448460, 448461, 448462, 448463, 448464, 448465, 448455, 448456, 448457 },
+        tileBase = "Interface\\WorldMap\\WailingCaverns\\WailingCaverns1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -110,7 +110,7 @@ local LIST = {
         links = { { "entry", "upper_tunnel" }, { "upper_tunnel", "lower_tunnel" }, { "lower_tunnel", "quarry" }, { "quarry", "junction" }, { "junction", "mill" } },
         entrances = {
           { x = 0.298, y = 0.134, label = "Entrance (Westfall)" },
-          { x = 0.648, y = 0.672, label = "To Ironclad Cove (Floor 2)", targetFloor = 2 },
+          { x = 0.6534, y = 0.6833, label = "To Ironclad Cove (Floor 2)", targetFloor = 2 },
         },
         bosses = {
           { num = 1, name = "Rhahk'Zor",     x = 0.366, y = 0.610, note = "Opens first gate" },
@@ -137,11 +137,11 @@ local LIST = {
           { x = 0.845, y = 0.427, label = "Back Exit (Westfall)" },
         },
         bosses = {
-          { num = 5, name = "Gilnid",            x = 0.122, y = 0.756, note = "Guards cannon door" },
+          { num = 5, name = "Gilnid",            x = 0.1242, y = 0.7592, note = "Guards cannon door" },
           { num = 6, name = "Mr. Smite",         x = 0.523, y = 0.194, note = "Dock before the ship" },
-          { num = 7, name = "Captain Greenskin", x = 0.575, y = 0.350, note = "Main deck" },
-          { num = 8, name = "Edwin VanCleef",    x = 0.604, y = 0.456, note = "Ship upper cabin" },
-          { num = 9, name = "Cookie",            x = 0.666, y = 0.431, note = "Bottom deck / stern" },
+          { num = 7, name = "Captain Greenskin", x = 0.6051, y = 0.3742, note = "Main deck" },
+          { num = 8, name = "Edwin VanCleef",    x = 0.6051, y = 0.4528, note = "Ship upper cabin" },
+          { num = 9, name = "Cookie",            x = 0.6789, y = 0.3343, note = "Bottom deck / stern" },
         },
       },
     },
@@ -156,7 +156,7 @@ local LIST = {
     floors = {
       {
         name = "The Courtyard",
-        tiles = { 448226, 448230, 448231, 448232, 448233, 448234, 448235, 448236, 448237, 448227, 448228, 448229 },
+        tileBase = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -179,7 +179,7 @@ local LIST = {
       },
       {
         name = "Dining Hall",
-        tiles = { 448238, 448242, 448243, 448244, 448245, 448246, 448247, 448248, 448249, 448239, 448240, 448241 },
+        tileBase = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -199,7 +199,7 @@ local LIST = {
       },
       {
         name = "The Wall Walk",
-        tiles = { 448298, 448302, 448303, 448304, 448305, 448306, 448307, 448308, 448309, 448299, 448300, 448301 },
+        tileBase = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep3_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -208,8 +208,8 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.275, y = 0.750, label = "Back to The Courtyard (Floor 1)", targetFloor = 1 },
-          { x = 0.435, y = 0.430, label = "To The Vacant Den (Floor 4)", targetFloor = 4 },
+          { x = 0.5202, y = 0.8548, label = "Back to The Courtyard (Floor 1)", targetFloor = 1 },
+          { x = 0.4683, y = 0.4719, label = "To The Vacant Den (Floor 4)", targetFloor = 4 },
         },
         bosses = {
           { num = 6, name = "Deathsworn Captain", x = 0.639, y = 0.550, note = "Rare spawn on upper rampart balcony", rare = true },
@@ -217,7 +217,7 @@ local LIST = {
       },
       {
         name = "The Vacant Den",
-        tiles = { 448250, 448254, 448255, 448256, 448257, 448258, 448259, 448260, 448261, 448251, 448252, 448253 },
+        tileBase = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep4_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -226,16 +226,16 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.485, y = 0.855, label = "Back to The Wall Walk (Floor 3)", targetFloor = 3 },
+          { x = 0.5216, y = 0.8937, label = "Back to The Wall Walk (Floor 3)", targetFloor = 3 },
           { x = 0.595, y = 0.285, label = "To Lower Observatory (Floor 5)", targetFloor = 5 },
         },
         bosses = {
-          { num = 7, name = "Odo the Blindwatcher", x = 0.520, y = 0.495, note = "Side chamber inside main keep" },
+          { num = 7, name = "Odo the Blindwatcher", x = 0.5437, y = 0.5321, note = "Side chamber inside main keep" },
         },
       },
       {
         name = "Lower Observatory",
-        tiles = { 448262, 448266, 448267, 448268, 448269, 448270, 448271, 448272, 448273, 448263, 448264, 448265 },
+        tileBase = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep5_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -254,7 +254,7 @@ local LIST = {
       },
       {
         name = "Upper Observatory",
-        tiles = { 448274, 448278, 448279, 448280, 448281, 448282, 448283, 448284, 448285, 448275, 448276, 448277 },
+        tileBase = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep6_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -267,12 +267,12 @@ local LIST = {
           { x = 0.600, y = 0.320, label = "To Arugal's Sanctum (Floor 7)", targetFloor = 7 },
         },
         bosses = {
-          { num = 10, name = "Wolf Master Nandos", x = 0.550, y = 0.535, note = "Upper Observatory; opens door to Arugal" },
+          { num = 10, name = "Wolf Master Nandos", x = 0.564, y = 0.622, note = "Upper Observatory; opens door to Arugal" },
         },
       },
       {
         name = "Arugal's Sanctum",
-        tiles = { 448286, 448290, 448291, 448292, 448293, 448294, 448295, 448296, 448297, 448287, 448288, 448289 },
+        tileBase = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep7_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -284,7 +284,7 @@ local LIST = {
           { x = 0.485, y = 0.855, label = "Back to Upper Observatory (Floor 6)", targetFloor = 6 },
         },
         bosses = {
-          { num = 11, name = "Archmage Arugal", x = 0.685, y = 0.335, note = "Final boss at top of Shadowfang Keep" },
+          { num = 11, name = "Archmage Arugal", x = 0.5958, y = 0.8218, note = "Final boss at top of Shadowfang Keep" },
         },
       },
     },
@@ -299,7 +299,7 @@ local LIST = {
     floors = {
       {
         name = "The Pool of Ask'ar",
-        tiles = { 447578, 447582, 447583, 447584, 447585, 447586, 447587, 447588, 447589, 447579, 447580, 447581 },
+        tileBase = "Interface\\WorldMap\\BlackfathomDeeps\\BlackfathomDeeps1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -311,18 +311,18 @@ local LIST = {
         links = { { "pool", "ruins" }, { "pool", "ledge" } },
         entrances = {
           { x = 0.455, y = 0.112, label = "Entrance (Ashenvale)" },
-          { x = 0.528, y = 0.875, label = "To Moonshrine Sanctum (Floor 2)", targetFloor = 2 },
-          { x = 0.560, y = 0.680, label = "To The Forgotten Pool (Floor 3)", targetFloor = 3 },
+          { x = 0.659, y = 0.603, label = "To Moonshrine Sanctum (Floor 2)", targetFloor = 2 },
+          { x = 0.617, y = 0.7316, label = "To The Forgotten Pool (Floor 3)", targetFloor = 3 },
         },
         bosses = {
           { num = 1, name = "Ghamoo-ra",     x = 0.330, y = 0.604, note = "Giant turtle in Pool of Ask'ar" },
-          { num = 2, name = "Lady Sarevess", x = 0.110, y = 0.386, note = "Western naga ledge" },
-          { num = 3, name = "Gelihast",      x = 0.541, y = 0.576, note = "Murloc shrine" },
+          { num = 2, name = "Lady Sarevess", x = 0.1132, y = 0.3973, note = "Western naga ledge" },
+          { num = 3, name = "Gelihast",      x = 0.5453, y = 0.5679, note = "Murloc shrine" },
         },
       },
       {
         name = "Moonshrine Sanctum",
-        tiles = { 447590, 447594, 447595, 447596, 447597, 447598, 447599, 447600, 447601, 447591, 447592, 447593 },
+        tileBase = "Interface\\WorldMap\\BlackfathomDeeps\\BlackfathomDeeps2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -332,18 +332,18 @@ local LIST = {
         links = {},
         entrances = {
           { x = 0.388, y = 0.255, label = "Back to Pool of Ask'ar (Floor 1)", targetFloor = 1 },
-          { x = 0.877, y = 0.856, label = "Exit Portal (Ashenvale)" },
+          { x = 0.8921, y = 0.856, label = "Exit Portal (Ashenvale)" },
         },
         bosses = {
           { num = 4, name = "Lorgus Jett",          x = 0.326, y = 0.700, note = "Optional Twilight Hammer leader" },
-          { num = 5, name = "Baron Aquanis",        x = 0.421, y = 0.721, note = "Summoned at Strange Water Globe (Horde)" },
-          { num = 6, name = "Twilight Lord Kelris", x = 0.525, y = 0.810, note = "Light the 4 candles carefully after killing" },
-          { num = 8, name = "Aku'mai",              x = 0.856, y = 0.860, note = "Final hydra chamber" },
+          { num = 5, name = "Baron Aquanis",        x = 0.407, y = 0.721, note = "Summoned at Strange Water Globe (Horde)" },
+          { num = 6, name = "Twilight Lord Kelris", x = 0.5282, y = 0.8213, note = "Light the 4 candles carefully after killing" },
+          { num = 8, name = "Aku'mai",              x = 0.8592, y = 0.8632, note = "Final hydra chamber" },
         },
       },
       {
         name = "The Forgotten Pool",
-        tiles = { 447602, 447606, 447607, 447608, 447609, 447610, 447611, 447612, 447613, 447603, 447604, 447605 },
+        tileBase = "Interface\\WorldMap\\BlackfathomDeeps\\BlackfathomDeeps3_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -352,7 +352,7 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.415, y = 0.596, label = "Back to Pool of Ask'ar (Floor 1)", targetFloor = 1 },
+          { x = 0.4096, y = 0.625, label = "Back to Pool of Ask'ar (Floor 1)", targetFloor = 1 },
         },
         bosses = {
           { num = 7, name = "Old Serra'kis", x = 0.589, y = 0.305, note = "Underwater thresher in The Forgotten Pool" },
@@ -370,7 +370,7 @@ local LIST = {
     floors = {
       {
         name = "The Stockade",
-        tiles = { 455959, 455963, 455964, 455965, 455966, 455967, 455968, 455969, 455970, 455960, 455961, 455962 },
+        tileBase = "Interface\\WorldMap\\TheStockade\\TheStockade1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -403,7 +403,7 @@ local LIST = {
     floors = {
       {
         name = "The Hall of Gears",
-        tiles = { 449580, 449584, 449585, 449586, 449587, 449588, 449589, 449590, 449627, 449581, 449582, 449583 },
+        tileBase = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -422,7 +422,7 @@ local LIST = {
       },
       {
         name = "The Dormitory",
-        tiles = { 449628, 449632, 449633, 449634, 449635, 449636, 449637, 449638, 449639, 449629, 449630, 449631 },
+        tileBase = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -441,7 +441,7 @@ local LIST = {
       },
       {
         name = "Launch Bay",
-        tiles = { 449640, 449644, 449645, 449646, 449647, 449648, 449649, 449650, 449651, 449641, 449642, 449643 },
+        tileBase = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan3_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -461,7 +461,7 @@ local LIST = {
       },
       {
         name = "Tinkers' Court",
-        tiles = { 449652, 449656, 449657, 449658, 449659, 449660, 449661, 449662, 449663, 449653, 449654, 449655 },
+        tileBase = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan4_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -489,7 +489,7 @@ local LIST = {
     floors = {
       {
         name = "Razorfen Kraul",
-        tiles = { 448106, 448110, 448111, 448112, 448113, 448114, 448115, 448116, 448117, 448107, 448108, 448109 },
+        tileBase = "Interface\\WorldMap\\RazorfenKraul\\RazorfenKraul1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -524,7 +524,7 @@ local LIST = {
     floors = {
       {
         name = "Graveyard",
-        tiles = { 449760, 449764, 449765, 449766, 449767, 449768, 449769, 449770, 449771, 449761, 449762, 449763 },
+        tileBase = "Interface\\WorldMap\\ScarletMonastery\\ScarletMonastery1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -545,7 +545,7 @@ local LIST = {
       },
       {
         name = "Library",
-        tiles = { 449772, 449776, 449777, 449778, 449779, 449780, 449781, 449782, 449783, 449773, 449774, 449775 },
+        tileBase = "Interface\\WorldMap\\ScarletMonastery\\ScarletMonastery2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -563,7 +563,7 @@ local LIST = {
       },
       {
         name = "Armory",
-        tiles = { 449784, 449788, 449789, 449790, 449791, 449792, 449793, 449794, 449795, 449785, 449786, 449787 },
+        tileBase = "Interface\\WorldMap\\ScarletMonastery\\ScarletMonastery3_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -580,7 +580,7 @@ local LIST = {
       },
       {
         name = "Cathedral",
-        tiles = { 449796, 449800, 449801, 449802, 449803, 449804, 449805, 449806, 449807, 449797, 449798, 449799 },
+        tileBase = "Interface\\WorldMap\\ScarletMonastery\\ScarletMonastery4_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -608,7 +608,7 @@ local LIST = {
     floors = {
       {
         name = "Razorfen Downs",
-        tiles = { 448094, 448098, 448099, 448100, 448101, 448102, 448103, 448104, 448105, 448095, 448096, 448097 },
+        tileBase = "Interface\\WorldMap\\RazorfenDowns\\RazorfenDowns1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -641,7 +641,7 @@ local LIST = {
     floors = {
       {
         name = "Hall of the Keepers",
-        tiles = { 448430, 448434, 448435, 448436, 448437, 448438, 448439, 448440, 448441, 448431, 448432, 448433 },
+        tileBase = "Interface\\WorldMap\\Uldaman\\Uldaman1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -668,7 +668,7 @@ local LIST = {
       },
       {
         name = "Khaz'goroth's Seat",
-        tiles = { 448442, 448446, 448447, 448448, 448449, 448450, 448451, 448452, 448453, 448443, 448444, 448445 },
+        tileBase = "Interface\\WorldMap\\Uldaman\\Uldaman2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -686,47 +686,6 @@ local LIST = {
     },
   },
   {
-    id = "zul_farrak",
-    name = "Zul'Farrak",
-    category = "classic",
-    instanceID = 209,
-    levels = "44-54",
-    zone = "Tanaris",
-    floors = {
-      {
-        name = "Zul'Farrak",
-        tiles = { 449820, 449824, 449825, 449826, 449827, 449828, 449829, 449830, 449831, 449821, 449822, 449823 },
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "entry",  label = "Gate & Courtyard", x = 0.56, y = 0.72, w = 0.18, h = 0.22, subzones = { "zul'farrak", "gate", "zerillis" } },
-          { id = "east",   label = "Temple & Cave",    x = 0.58, y = 0.27, w = 0.20, h = 0.16, subzones = { "antu'sul", "theka" } },
-          { id = "grave",  label = "Shallow Graves",   x = 0.42, y = 0.18, w = 0.16, h = 0.14, subzones = { "graves", "zum'rah", "dustwraith" } },
-          { id = "pyr",    label = "Great Pyramid",    x = 0.34, y = 0.24, w = 0.20, h = 0.20, subzones = { "pyramid", "sandfury", "nekrum", "ukorz" } },
-          { id = "pool",   label = "Sacred Pool",      x = 0.32, y = 0.42, w = 0.16, h = 0.16, isWater = true, subzones = { "pool", "gahz", "velratha" } },
-        },
-        links = { { "entry", "east" }, { "east", "grave" }, { "grave", "pyr" }, { "entry", "pool" }, { "pool", "pyr" } },
-        entrances = { { x = 0.566, y = 0.901, label = "Entrance (Tanaris)" } },
-        bosses = {
-          { num = 1,  name = "Antu'sul",              x = 0.646, y = 0.276, note = "Eastern basilisk cave" },
-          { num = 2,  name = "Theka the Martyr",      x = 0.529, y = 0.264, note = "Central temple altar" },
-          { num = 3,  name = "Witch Doctor Zum'rah",  x = 0.443, y = 0.176, note = "Shallow Graves plaza" },
-          { num = 4,  name = "Nekrum Gutchewer",      x = 0.266, y = 0.175, note = "Great Pyramid wave event finale" },
-          { num = 5,  name = "Shadowpriest Sezz'ziz", x = 0.294, y = 0.170, note = "Great Pyramid wave event finale" },
-          { num = 6,  name = "Sergeant Bly",          x = 0.314, y = 0.145, note = "Optional boss at pyramid summit after wave event" },
-          { num = 7,  name = "Chief Ukorz Sandscalp", x = 0.418, y = 0.330, note = "Southern plaza behind pyramid gate (with Ruuzlu)" },
-          { num = 8,  name = "Ruuzlu",                x = 0.448, y = 0.330, note = "Fought alongside Chief Ukorz Sandscalp" },
-          { num = 9,  name = "Hydromancer Velratha",  x = 0.289, y = 0.366, note = "Shore of Sacred Pool" },
-          { num = 10, name = "Gahz'rilla",            x = 0.315, y = 0.411, note = "Sacred Pool; requires Mallet of Zul'Farrak" },
-          { num = 11, name = "Zerillis",              x = 0.549, y = 0.401, note = "Rare troll patrolling central crossroads", rare = true },
-          { num = 12, name = "Sandarr Dunereaver",    x = 0.524, y = 0.429, note = "Rare troll spawn on the sand dunes outside the temple", rare = true },
-          { num = 13, name = "Dustwraith",            x = 0.390, y = 0.195, note = "Rare spawn near Shallow Graves", rare = true },
-        },
-      },
-    },
-  },
-  {
     id = "maraudon",
     name = "Maraudon",
     category = "classic",
@@ -736,7 +695,7 @@ local LIST = {
     floors = {
       {
         name = "Caverns of Maraudon",
-        tiles = { 449676, 449680, 449681, 449682, 449683, 449684, 449685, 449686, 449687, 449677, 449678, 449679 },
+        tileBase = "Interface\\WorldMap\\Maraudon\\Maraudon1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -755,12 +714,12 @@ local LIST = {
           { num = 1, name = "Noxxion",               x = 0.358, y = 0.103, note = "The Noxious Hollow (Orange wing)" },
           { num = 2, name = "Razorlash",             x = 0.163, y = 0.340, note = "Foulspore Cavern (Orange wing)" },
           { num = 3, name = "Meshlok the Harvester", x = 0.247, y = 0.874, note = "Rare bog beast patrolling Poison Falls", rare = true },
-          { num = 4, name = "Lord Vyletongue",       x = 0.379, y = 0.713, note = "Vyletongue Seat (Purple wing)" },
+          { num = 4, name = "Lord Vyletongue",       x = 0.3758, y = 0.7066, note = "Vyletongue Seat (Purple wing)" },
         },
       },
       {
         name = "Zaetar's Grave",
-        tiles = { 449688, 449692, 449693, 449694, 449695, 449696, 449697, 449698, 449699, 449689, 449690, 449691 },
+        tileBase = "Interface\\WorldMap\\Maraudon\\Maraudon2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -794,7 +753,7 @@ local LIST = {
     floors = {
       {
         name = "The Temple of Atal'Hakkar",
-        tiles = { 452514, 452518, 452519, 452520, 452521, 452522, 452523, 452524, 452525, 452515, 452516, 452517 },
+        tileBase = "Interface\\WorldMap\\TheTempleofAtalHakkar\\TheTempleofAtalHakkar1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -813,7 +772,7 @@ local LIST = {
           { num = 2, name = "Avatar of Hakkar",      x = 0.241, y = 0.453, note = "Sanctum of the Fallen God; summon with Egg of Hakkar" },
           { num = 3, name = "Jammal'an the Prophet", x = 0.761, y = 0.454, note = "Lair of the Chosen; unlocks after killing the 6 balcony trolls (Gasher, Hukku, Loro, Mijan, Zolo, Zul'Lor)" },
           { num = 4, name = "Ogom the Wretched",     x = 0.790, y = 0.396, note = "Lair of the Chosen; fought alongside Jammal'an the Prophet" },
-          { num = 5, name = "Dreamscythe & Weaver",  x = 0.501, y = 0.383, note = "Southern dragon hall" },
+          { num = 5, name = "Dreamscythe & Weaver",  x = 0.4698, y = 0.3475, note = "Southern dragon hall" },
           { num = 6, name = "Morphaz & Hazzas",      x = 0.499, y = 0.866, note = "Eastern dragon corridor before Chamber of the Dreamer" },
           { num = 7, name = "Shade of Eranikus",     x = 0.667, y = 0.873, note = "Chamber of the Dreamer; final dragon boss" },
         },
@@ -830,7 +789,7 @@ local LIST = {
     floors = {
       {
         name = "Detention Block",
-        tiles = { 447638, 447642, 447643, 447644, 447645, 447646, 447647, 447648, 447649, 447639, 447640, 447641 },
+        tileBase = "Interface\\WorldMap\\BlackrockDepths\\BlackrockDepths1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -857,7 +816,7 @@ local LIST = {
       },
       {
         name = "Shadowforge City",
-        tiles = { 447650, 447654, 447655, 447656, 447657, 447658, 447659, 447660, 447661, 447651, 447652, 447653 },
+        tileBase = "Interface\\WorldMap\\BlackrockDepths\\BlackrockDepths2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -901,7 +860,7 @@ local LIST = {
     floors = {
       {
         name = "Hall of Blackhand",
-        tiles = { 447698, 447702, 447703, 447704, 447705, 447706, 447707, 447708, 447709, 447699, 447700, 447701 },
+        tileBase = "Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire4_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -910,16 +869,16 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.369, y = 0.423, label = "Entrance (Blackrock Mountain)" },
+          { x = 0.2428, y = 0.3908, label = "Entrance (Blackrock Mountain)" },
           { x = 0.490, y = 0.385, label = "Drop to Hordemar City (Floor 2)", targetFloor = 2 },
         },
         bosses = {
-          { num = 6, name = "Urok Doomhowl", x = 0.455, y = 0.558, note = "Summoned at Urok's Tribute Pile using Omokk's Head" },
+          { num = 6, name = "Urok Doomhowl", x = 0.5249, y = 0.5483, note = "Summoned at Urok's Tribute Pile using Omokk's Head" },
         },
       },
       {
         name = "Hordemar City",
-        tiles = { 447686, 447690, 447691, 447692, 447693, 447694, 447695, 447696, 447697, 447687, 447688, 447689 },
+        tileBase = "Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire3_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -941,7 +900,7 @@ local LIST = {
       },
       {
         name = "Tazz'Alor",
-        tiles = { 447662, 447666, 447667, 447668, 447669, 447670, 447671, 447672, 447673, 447663, 447664, 447665 },
+        tileBase = "Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -960,7 +919,7 @@ local LIST = {
       },
       {
         name = "Skitterweb Tunnels",
-        tiles = { 447674, 447678, 447679, 447680, 447681, 447682, 447683, 447684, 447685, 447675, 447676, 447677 },
+        tileBase = "Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -981,7 +940,7 @@ local LIST = {
       },
       {
         name = "Halycon's Lair",
-        tiles = { 447710, 447714, 447715, 447716, 447717, 447718, 447719, 447720, 447721, 447711, 447712, 447713 },
+        tileBase = "Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire5_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1001,7 +960,7 @@ local LIST = {
       },
       {
         name = "Chamber of Battle",
-        tiles = { 447722, 447726, 447727, 447728, 447729, 447730, 447731, 447732, 447733, 447723, 447724, 447725 },
+        tileBase = "Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire6_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1030,7 +989,7 @@ local LIST = {
     floors = {
       {
         name = "Dragonspire Hall & Spire Throne",
-        tiles = { 447734, 447738, 447739, 447740, 447741, 447742, 447743, 447744, 447745, 447735, 447736, 447737 },
+        tileBase = "Interface\\WorldMap\\BlackrockSpire\\BlackrockSpire7_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1043,15 +1002,15 @@ local LIST = {
         },
         links = { { "binding", "rookery" }, { "binding", "stadium" }, { "stadium", "furnace" }, { "furnace", "throne" } },
         entrances = {
-          { x = 0.325, y = 0.195, label = "Entrance (Seal of Ascension)" },
+          { x = 0.3239, y = 0.1789, label = "Entrance (Seal of Ascension)" },
         },
         bosses = {
-          { num = 1, name = "Pyroguard Emberseer",     x = 0.303, y = 0.266, note = "Hall of Binding; clear Blackhand Incarcerators" },
+          { num = 1, name = "Pyroguard Emberseer",     x = 0.303, y = 0.2579, note = "Hall of Binding; clear Blackhand Incarcerators" },
           { num = 2, name = "Solakar Flamewreath",     x = 0.366, y = 0.381, note = "The Rookery wave event" },
           { num = 3, name = "Jed Runewatcher",         x = 0.425, y = 0.255, note = "Rare spawn patrolling Dragonspire Hall", rare = true },
           { num = 4, name = "Goraluk Anvilcrack",      x = 0.425, y = 0.345, note = "Optional armorsmith in Dragonspire Hall" },
           { num = 5, name = "Gyth",                    x = 0.487, y = 0.220, note = "Blackrock Stadium; Rend Blackhand's black drake mount" },
-          { num = 6, name = "Warchief Rend Blackhand", x = 0.487, y = 0.254, note = "Blackrock Stadium waves + Gyth" },
+          { num = 6, name = "Warchief Rend Blackhand", x = 0.4881, y = 0.2572, note = "Blackrock Stadium waves + Gyth" },
           { num = 7, name = "The Beast",               x = 0.643, y = 0.311, note = "The Furnace; watch knockback & fear" },
           { num = 8, name = "Lord Valthalak",          x = 0.625, y = 0.365, note = "T0.5 quest boss summoned in The Beast's hall", rare = true },
           { num = 9, name = "General Drakkisath",      x = 0.350, y = 0.500, note = "Final boss in Spire Throne" },
@@ -1069,7 +1028,7 @@ local LIST = {
     floors = {
       {
         name = "East: Warpwood Quarter",
-        tiles = { 449556, 449560, 449561, 449562, 449563, 449564, 449565, 449566, 449567, 449557, 449558, 449559 },
+        tileBase = "Interface\\WorldMap\\DireMaul\\DireMaul5_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1078,19 +1037,19 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.067, y = 0.388, label = "East Entrance (West Door)" },
-          { x = 0.162, y = 0.850, label = "East Entrance (South Door)" },
-          { x = 0.954, y = 0.508, label = "Back Exit (After Alzzin)" },
-          { x = 0.440, y = 0.641, label = "To Shrine of Eldretharr (Floor 2)", targetFloor = 2 },
+          { x = 0.0705, y = 0.3898, label = "East Entrance (West Door)" },
+          { x = 0.1639, y = 0.8505, label = "East Entrance (South Door)" },
+          { x = 0.9551, y = 0.5067, label = "Back Exit (After Alzzin)" },
+          { x = 0.4402, y = 0.565, label = "To Shrine of Eldretharr (Floor 2)", targetFloor = 2 },
         },
         bosses = {
-          { num = 1, name = "Pusillin",    x = 0.761, y = 0.445, note = "Chase imp from entrance to Conservatory for Crescent Key" },
-          { num = 2, name = "Lethtendris", x = 0.439, y = 0.482, note = "Upper central platform (with Pimgib)" },
+          { num = 1, name = "Pusillin",    x = 0.7397, y = 0.3587, note = "Chase imp from entrance to Conservatory for Crescent Key" },
+          { num = 2, name = "Lethtendris", x = 0.4399, y = 0.4765, note = "Upper central platform (with Pimgib)" },
         },
       },
       {
         name = "East: Shrine of Eldretharr",
-        tiles = { 449568, 449572, 449573, 449574, 449575, 449576, 449577, 449578, 449579, 449569, 449570, 449571 },
+        tileBase = "Interface\\WorldMap\\DireMaul\\DireMaul6_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1099,19 +1058,19 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.279, y = 0.555, label = "East Courtyard Entrance" },
-          { x = 0.460, y = 0.285, label = "Back to Warpwood Quarter (Floor 1)", targetFloor = 1 },
+          { x = 0.28, y = 0.5521, label = "East Courtyard Entrance" },
+          { x = 0.4675, y = 0.2834, label = "Back to Warpwood Quarter (Floor 1)", targetFloor = 1 },
         },
         bosses = {
-          { num = 3, name = "Zevrim Thornhoof",      x = 0.576, y = 0.744, note = "Sacrifice altar" },
-          { num = 4, name = "Hydrospawn",            x = 0.536, y = 0.715, note = "Lower water pool" },
-          { num = 5, name = "Alzzin the Wildshaper", x = 0.566, y = 0.289, note = "The Shrine of Eldretharr; opens exit tunnel" },
-          { num = 6, name = "Isalien",               x = 0.596, y = 0.312, note = "T0.5 quest boss summoned in Alzzin the Wildshaper's hall", rare = true },
+          { num = 3, name = "Zevrim Thornhoof",      x = 0.538, y = 0.7115, note = "Sacrifice altar" },
+          { num = 4, name = "Hydrospawn",            x = 0.5792, y = 0.7428, note = "Lower water pool" },
+          { num = 5, name = "Alzzin the Wildshaper", x = 0.5661, y = 0.2864, note = "The Shrine of Eldretharr; opens exit tunnel" },
+          { num = 6, name = "Isalien",               x = 0.5897, y = 0.3181, note = "T0.5 quest boss summoned in Alzzin the Wildshaper's hall", rare = true },
         },
       },
       {
         name = "West: Capital Gardens",
-        tiles = { 449520, 449524, 449525, 449526, 449527, 449528, 449529, 449530, 449531, 449521, 449522, 449523 },
+        tileBase = "Interface\\WorldMap\\DireMaul\\DireMaul2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1120,19 +1079,19 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.934, y = 0.512, label = "West Entrance (North Door)" },
-          { x = 0.935, y = 0.722, label = "West Entrance (South Door)" },
+          { x = 0.9367, y = 0.5099, label = "West Entrance (North Door)" },
+          { x = 0.9356, y = 0.7169, label = "West Entrance (South Door)" },
           { x = 0.245, y = 0.195, label = "Up to Court of the Highborne (Floor 4)", targetFloor = 4 },
-          { x = 0.145, y = 0.535, label = "To Prison of Immol'thar (Floor 5)", targetFloor = 5 },
+          { x = 0.1472, y = 0.5302, label = "To Prison of Immol'thar (Floor 5)", targetFloor = 5 },
         },
         bosses = {
-          { num = 7, name = "Tendris Warpwood",  x = 0.332, y = 0.536, note = "Protector ancient in central plaza" },
-          { num = 8, name = "Illyanna Ravenoak", x = 0.208, y = 0.785, note = "Southwestern terrace (with Ferra)" },
+          { num = 7, name = "Tendris Warpwood",  x = 0.3363, y = 0.5312, note = "Protector ancient in central plaza" },
+          { num = 8, name = "Illyanna Ravenoak", x = 0.2053, y = 0.7834, note = "Southwestern terrace (with Ferra)" },
         },
       },
       {
         name = "West: Court of the Highborne",
-        tiles = { 449532, 449536, 449537, 449538, 449539, 449540, 449541, 449542, 449543, 449533, 449534, 449535 },
+        tileBase = "Interface\\WorldMap\\DireMaul\\DireMaul3_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1141,16 +1100,16 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.430, y = 0.130, label = "Down to Capital Gardens (Floor 3)", targetFloor = 3 },
+          { x = 0.3838, y = 0.1203, label = "Down to Capital Gardens (Floor 3)", targetFloor = 3 },
         },
         bosses = {
           { num = 9,  name = "Tsu'zee",            x = 0.323, y = 0.143, note = "Rare spawn in Court of the Highborne", rare = true },
-          { num = 10, name = "Magister Kalendris", x = 0.339, y = 0.450, note = "Upper balcony" },
+          { num = 10, name = "Magister Kalendris", x = 0.3366, y = 0.4473, note = "Upper balcony" },
         },
       },
       {
         name = "West: Prison of Immol'thar",
-        tiles = { 449544, 449548, 449549, 449550, 449551, 449552, 449553, 449554, 449555, 449545, 449546, 449547 },
+        tileBase = "Interface\\WorldMap\\DireMaul\\DireMaul4_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1159,17 +1118,17 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.761, y = 0.398, label = "Back to Capital Gardens (Floor 3)", targetFloor = 3 },
+          { x = 0.7654, y = 0.2348, label = "Back to Capital Gardens (Floor 3)", targetFloor = 3 },
         },
         bosses = {
-          { num = 11, name = "Immol'thar",         x = 0.350, y = 0.576, note = "Disable 5 arcane pylons to drop forcefield" },
-          { num = 12, name = "Lord Hel'nurath",    x = 0.386, y = 0.592, note = "Warlock Dreadsteed quest boss summoned in Immol'thar's prison", rare = true },
-          { num = 13, name = "Prince Tortheldrin", x = 0.623, y = 0.231, note = "The Athenaeum library throne" },
+          { num = 11, name = "Immol'thar",         x = 0.3486, y = 0.5738, note = "Disable 5 arcane pylons to drop forcefield" },
+          { num = 12, name = "Lord Hel'nurath",    x = 0.3712, y = 0.5111, note = "Warlock Dreadsteed quest boss summoned in Immol'thar's prison", rare = true },
+          { num = 13, name = "Prince Tortheldrin", x = 0.6222, y = 0.2329, note = "The Athenaeum library throne" },
         },
       },
       {
         name = "North: Gordok Commons",
-        tiles = { 449508, 449512, 449513, 449514, 449515, 449516, 449517, 449518, 449519, 449509, 449510, 449511 },
+        tileBase = "Interface\\WorldMap\\DireMaul\\DireMaul1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1178,16 +1137,16 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.717, y = 0.923, label = "North Entrance (Crescent Key)" },
+          { x = 0.7195, y = 0.9228, label = "North Entrance (Crescent Key)" },
         },
         bosses = {
-          { num = 14, name = "Guard Mol'dar",         x = 0.695, y = 0.760, note = "Optional for Tribute run" },
-          { num = 15, name = "Stomper Kreeg",         x = 0.622, y = 0.648, note = "Optional for Tribute run" },
-          { num = 16, name = "Guard Fengus",          x = 0.495, y = 0.781, note = "Courtyard guard; drops Gordok Courtyard Key" },
-          { num = 17, name = "Guard Slip'kik",        x = 0.267, y = 0.572, note = "Trapable in ice for Tribute run" },
-          { num = 18, name = "Captain Kromcrush",     x = 0.318, y = 0.499, note = "Optional for Tribute run" },
-          { num = 19, name = "Cho'Rush the Observer", x = 0.301, y = 0.291, note = "Ogre mage fought alongside King Gordok" },
-          { num = 20, name = "King Gordok",           x = 0.319, y = 0.266, note = "Final boss on Gordok's Seat (with Cho'Rush the Observer)" },
+          { num = 14, name = "Guard Mol'dar",         x = 0.6129, y = 0.6841, note = "Optional for Tribute run" },
+          { num = 15, name = "Stomper Kreeg",         x = 0.6954, y = 0.7559, note = "Optional for Tribute run" },
+          { num = 16, name = "Guard Fengus",          x = 0.496, y = 0.7792, note = "Courtyard guard; drops Gordok Courtyard Key" },
+          { num = 17, name = "Guard Slip'kik",        x = 0.2656, y = 0.5686, note = "Trapable in ice for Tribute run" },
+          { num = 18, name = "Captain Kromcrush",     x = 0.3196, y = 0.4988, note = "Optional for Tribute run" },
+          { num = 19, name = "Cho'Rush the Observer", x = 0.2936, y = 0.284, note = "Ogre mage fought alongside King Gordok" },
+          { num = 20, name = "King Gordok",           x = 0.3187, y = 0.2635, note = "Final boss on Gordok's Seat (with Cho'Rush the Observer)" },
         },
       },
     },
@@ -1202,7 +1161,7 @@ local LIST = {
     floors = {
       {
         name = "Crusaders' Square (Live)",
-        tiles = { 448322, 448326, 448327, 448328, 448329, 448330, 448331, 448332, 448333, 448323, 448324, 448325 },
+        tileBase = "Interface\\WorldMap\\Stratholme\\Stratholme1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1234,7 +1193,7 @@ local LIST = {
       },
       {
         name = "The Gauntlet (Undead)",
-        tiles = { 448334, 448338, 448339, 448340, 448341, 448342, 448343, 448344, 448345, 448335, 448336, 448337 },
+        tileBase = "Interface\\WorldMap\\Stratholme\\Stratholme2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1271,23 +1230,25 @@ local LIST = {
     floors = {
       {
         name = "The Reliquary",
-        tiles = { 5332424, 5332428, 5332429, 5332430, 5332431, 5332432, 5332433, 5332434, 5332435, 5332425, 5332426, 5332427 },
+        tileBase = "Interface\\WorldMap\\Scholomance\\Scholomance1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
         rooms = {
-          { id = "rel", label = "The Reliquary", x = 0.60, y = 0.58, w = 0.32, h = 0.38, subzones = { "the reliquary", "reliquary" } },
+          { id = "rel", label = "The Reliquary", x = 0.60, y = 0.58, w = 0.32, h = 0.38, subzones = { "the reliquary", "reliquary", "blood steward" } },
         },
         links = {},
         entrances = {
-          { x = 0.391, y = 0.652, label = "Entrance (Skeleton Key)" },
-          { x = 0.794, y = 0.236, label = "To Chamber of Summoning (Floor 2)", targetFloor = 2 },
+          { x = 0.1802, y = 0.7100, label = "Entrance (Skeleton Key)" },
+          { x = 0.7965, y = 0.2352, label = "To Chamber of Summoning (Floor 2)", targetFloor = 2 },
         },
-        bosses = {},
+        bosses = {
+          { num = 15, name = "Blood Steward of Kirtonos", x = 0.6549, y = 0.5971, note = "The Reliquary; drops Blood of Innocents to summon Kirtonos", rare = true },
+        },
       },
       {
         name = "Chamber of Summoning",
-        tiles = { 5332436, 5332440, 5332441, 5332442, 5332443, 5332444, 5332445, 5332446, 5332447, 5332437, 5332438, 5332439 },
+        tileBase = "Interface\\WorldMap\\Scholomance\\Scholomance2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1296,21 +1257,21 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.618, y = 0.255, label = "Back to The Reliquary (Floor 1)", targetFloor = 1 },
-          { x = 0.265, y = 0.400, label = "Down to Jandice's Crypt (Floor 3)", targetFloor = 3 },
-          { x = 0.328, y = 0.905, label = "Down to The Great Ossuary (Floor 3)", targetFloor = 3 },
-          { x = 0.610, y = 0.600, label = "Up to The Upper Study (Floor 3)", targetFloor = 3 },
-          { x = 0.435, y = 0.895, label = "Down to The Laboratory (Floor 4)", targetFloor = 4 },
+          { x = 0.507, y = 0.139, label = "Back to The Reliquary (Floor 1)", targetFloor = 1 },
+          { x = 0.2308, y = 0.5451, label = "Down to Jandice's Crypt (Floor 3)", targetFloor = 3 },
+          { x = 0.4843, y = 0.8872, label = "Down to The Great Ossuary (Floor 3)", targetFloor = 3 },
+          { x = 0.5589, y = 0.682, label = "Up to The Upper Study (Floor 3)", targetFloor = 3 },
+          { x = 0.5757, y = 0.8901, label = "Down to The Laboratory (Floor 4)", targetFloor = 4 },
         },
         bosses = {
-          { num = 1, name = "Kirtonos the Herald", x = 0.507, y = 0.139, note = "Summon on Chamber of Summoning porch with Blood of Innocents" },
-          { num = 5, name = "Marduk Blackpool",    x = 0.460, y = 0.640, note = "The Viewing Room" },
-          { num = 6, name = "Vectus",              x = 0.502, y = 0.658, note = "The Viewing Room" },
+          { num = 1, name = "Kirtonos the Herald", x = 0.6044, y = 0.1821, note = "Summon on Chamber of Summoning porch with Blood of Innocents" },
+          { num = 4, name = "Marduk Blackpool",    x = 0.4657, y = 0.7026, note = "The Viewing Room" },
+          { num = 5, name = "Vectus",              x = 0.5172, y = 0.7348, note = "The Viewing Room" },
         },
       },
       {
         name = "The Upper Study & Ossuary",
-        tiles = { 5332448, 5332452, 5332453, 5332454, 5332455, 5332456, 5332457, 5332458, 5332459, 5332449, 5332450, 5332451 },
+        tileBase = "Interface\\WorldMap\\Scholomance\\Scholomance3_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1319,21 +1280,21 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.610, y = 0.575, label = "Back to Chamber of Summoning (Floor 2)", targetFloor = 2 },
-          { x = 0.680, y = 0.465, label = "Down to Headmaster's Study (Floor 4)", targetFloor = 4 },
+          { x = 0.4932, y = 0.5682, label = "Back to Chamber of Summoning (Floor 2)", targetFloor = 2 },
+          { x = 0.4975, y = 0.1235, label = "Down to Headmaster's Study (Floor 4)", targetFloor = 4 },
         },
         bosses = {
-          { num = 2,  name = "Jandice Barov",            x = 0.538, y = 0.145, note = "Hidden crypt beneath Chamber of Summoning" },
-          { num = 3,  name = "Rattlegore",               x = 0.315, y = 0.644, note = "The Great Ossuary; drops Viewing Room Key" },
-          { num = 4,  name = "Death Knight Darkreaver",  x = 0.352, y = 0.682, note = "Paladin mount quest boss summoned in The Great Ossuary", rare = true },
-          { num = 9,  name = "Lorekeeper Polkelt",       x = 0.722, y = 0.220, note = "Hall of Secrets (Upper North room)" },
-          { num = 10, name = "Doctor Theolen Krastinov", x = 0.885, y = 0.458, note = "Hall of the Damned (Upper East room — The Butcher)" },
-          { num = 11, name = "Instructor Malicia",       x = 0.724, y = 0.703, note = "The Coven (Upper South room)" },
+          { num = 2,  name = "Jandice Barov",            x = 0.557, y = 0.182, note = "Hidden crypt beneath Chamber of Summoning" },
+          { num = 3,  name = "Rattlegore",               x = 0.4985, y = 0.2535, note = "The Great Ossuary; drops Viewing Room Key" },
+          { num = 16,  name = "Death Knight Darkreaver",  x = 0.455, y = 0.280, note = "Paladin mount quest boss summoned in The Great Ossuary", rare = true },
+          { num = 10,  name = "Lorekeeper Polkelt",       x = 0.2288, y = 0.3189, note = "Hall of Secrets (Upper North room)" },
+          { num = 9, name = "Doctor Theolen Krastinov", x = 0.7913, y = 0.3218, note = "Hall of the Damned (Upper East room — The Butcher)" },
+          { num = 8, name = "Instructor Malicia",       x = 0.5008, y = 0.6772, note = "The Coven (Upper South room)" },
         },
       },
       {
         name = "Headmaster's Study & Laboratory",
-        tiles = { 5332460, 5332464, 5332465, 5332466, 5332467, 5332468, 5332469, 5332470, 5332471, 5332461, 5332462, 5332463 },
+        tileBase = "Interface\\WorldMap\\Scholomance\\Scholomance4_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1342,16 +1303,16 @@ local LIST = {
         },
         links = {},
         entrances = {
-          { x = 0.478, y = 0.578, label = "Up to Chamber of Summoning (Floor 2)", targetFloor = 2 },
-          { x = 0.625, y = 0.300, label = "Up to The Upper Study (Floor 3)", targetFloor = 3 },
+          { x = 0.6057, y = 0.3184, label = "Up to Chamber of Summoning (Floor 2)", targetFloor = 2 },
+          { x = 0.4999, y = 0.1822, label = "Up to The Upper Study (Floor 3)", targetFloor = 3 },
         },
         bosses = {
-          { num = 7,  name = "Ras Frostwhisper",    x = 0.405, y = 0.808, note = "The Laboratory" },
-          { num = 8,  name = "Kormok",              x = 0.405, y = 0.725, note = "T0.5 quest boss summoned in The Laboratory", rare = true },
-          { num = 12, name = "Lady Illucia Barov",  x = 0.666, y = 0.153, note = "The Shadow Vault (Lower North room; watch Mind Control)" },
-          { num = 13, name = "Lord Alexei Barov",   x = 0.788, y = 0.298, note = "Barov Family Vault (Lower East room)" },
-          { num = 14, name = "The Ravenian",        x = 0.670, y = 0.484, note = "Vault of the Ravenian (Lower South room)" },
-          { num = 15, name = "Darkmaster Gandling", x = 0.672, y = 0.303, note = "Headmaster's Study; spawns after clearing all 6 side rooms" },
+          { num = 7,  name = "Ras Frostwhisper",    x = 0.2994, y = 0.3362, note = "The Laboratory" },
+          { num = 6,  name = "Kormok",              x = 0.3507, y = 0.3648, note = "T0.5 quest boss summoned in The Laboratory", rare = true },
+          { num = 13, name = "Lady Illucia Barov",  x = 0.242, y = 0.198, note = "The Shadow Vault (Lower North room; watch Mind Control)" },
+          { num = 12, name = "Lord Alexei Barov",   x = 0.7202, y = 0.336, note = "Barov Family Vault (Lower East room)" },
+          { num = 11, name = "The Ravenian",        x = 0.4989, y = 0.7295, note = "Vault of the Ravenian (Lower South room)" },
+          { num = 14, name = "Darkmaster Gandling", x = 0.5048, y = 0.3204, note = "Headmaster's Study; spawns after clearing all 6 side rooms" },
         },
       },
     },
@@ -1370,7 +1331,7 @@ local LIST = {
     floors = {
       {
         name = "Onyxia's Lair",
-        tiles = { 448070, 448074, 448075, 448076, 448077, 448078, 448079, 448080, 448081, 448071, 448072, 448073 },
+        tileBase = "Interface\\WorldMap\\OnyxiasLair\\OnyxiasLair1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1387,339 +1348,6 @@ local LIST = {
     },
   },
   {
-    id = "the_barrow_deeps",
-    name = "The Barrow Deeps",
-    category = "raid",
-    customForever = true,
-    instanceID = 3052,
-    aliases = { "barrow deeps", "the barrow deeps" },
-    levels = "60 (10-man)",
-    zone = "Mount Hyjal / Winterspring",
-    floors = {
-      {
-        name = "Open Caverns",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "fungi",    label = "Fungi Forest",      x = 0.22, y = 0.26, w = 0.22, h = 0.20, subzones = { "fungi forest", "well of sorrow" } },
-          { id = "shimmer",  label = "Shimmering Cavern", x = 0.52, y = 0.24, w = 0.24, h = 0.20, subzones = { "shimmering cavern", "lucent grotto", "amethrax" } },
-          { id = "silken",   label = "Silken Hollow",     x = 0.80, y = 0.30, w = 0.22, h = 0.20, subzones = { "silken hollow", "khalith", "dreadspinner" } },
-          { id = "central",  label = "The Barrow Deeps",  x = 0.50, y = 0.54, w = 0.26, h = 0.20, subzones = { "the barrow deeps", "barrow deeps", "chillhowl" } },
-          { id = "blackmaw", label = "Blackmaw Den",      x = 0.24, y = 0.76, w = 0.24, h = 0.20, subzones = { "blackmaw den", "tangleclaw" } },
-          { id = "lair",     label = "Lair of the Seer",  x = 0.76, y = 0.74, w = 0.24, h = 0.20, subzones = { "lair of the seer", "enfeeblement chamber" } },
-        },
-        links = {
-          { "fungi", "central" },
-          { "shimmer", "central" },
-          { "silken", "central" },
-          { "blackmaw", "central" },
-          { "central", "lair" },
-          { "fungi", "shimmer" },
-          { "shimmer", "silken" },
-        },
-        entrances = {
-          { x = 0.07, y = 0.26, label = "Mount Hyjal Entrance (Near Fungi Forest)" },
-          { x = 0.52, y = 0.08, label = "Winterspring Entrance (North Approach)" },
-          { x = 0.07, y = 0.76, label = "Blackmaw Hold Entrance (Deep Tunnels)" },
-          { x = 0.91, y = 0.74, label = "To Vor'danar Prison (Brooch of the Wardens — Floor 2)", targetFloor = 2 },
-        },
-        bosses = {
-          { num = 1, name = "Chillhowl",                x = 0.50, y = 0.62, note = "Open Caverns — first 5 bosses can be tackled in any order" },
-          { num = 2, name = "Well of Sorrow",           x = 0.22, y = 0.34, note = "Fungi Forest (nearest Mount Hyjal entrance)" },
-          { num = 3, name = "Amethrax",                 x = 0.52, y = 0.32, note = "Shimmering Cavern / Lucent Grotto" },
-          { num = 4, name = "Khalith the Dreadspinner", x = 0.80, y = 0.38, note = "Silken Hollow spider caverns" },
-          { num = 5, name = "Elder Tangleclaw",         x = 0.24, y = 0.84, note = "Blackmaw Den furbolg chamber" },
-        },
-      },
-      {
-        name = "Vor'danar Prison",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "chains",   label = "Vault of Chains",  x = 0.22, y = 0.50, w = 0.22, h = 0.24, subzones = { "vault of chains" } },
-          { id = "desire",   label = "Prison of Desire", x = 0.50, y = 0.28, w = 0.24, h = 0.22, subzones = { "prison of desire", "sayaad", "ravus", "darlissa" } },
-          { id = "vordanar", label = "Vor'danar Prison", x = 0.50, y = 0.72, w = 0.24, h = 0.22, subzones = { "vor'danar prison", "vor'danaar prison", "vor'danar", "del'lynar" } },
-        },
-        links = {
-          { "chains", "desire" },
-          { "chains", "vordanar" },
-        },
-        entrances = {
-          { x = 0.07, y = 0.50, label = "Back to Open Caverns (Floor 1)", targetFloor = 1 },
-          { x = 0.76, y = 0.50, label = "Portal to The Shadow Expanse (Floor 3)", targetFloor = 3 },
-        },
-        bosses = {
-          { num = 6, name = "Torment of the Sayaad", aliases = { "Ravus", "Darlissa", "Ravus and Darlissa" }, x = 0.50, y = 0.37, note = "Prison of Desire (Ravus & Darlissa)" },
-          { num = 7, name = "Del'lynar Songwood",    x = 0.50, y = 0.81, note = "Vor'danar Prison inner ward (requires Watchers rep + Brooch of the Wardens)" },
-        },
-      },
-      {
-        name = "The Shadow Expanse",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "raven",   label = "Seat of the Raven",  x = 0.28, y = 0.50, w = 0.24, h = 0.24, subzones = { "seat of the raven", "sonya", "darkhallow", "demonic vault" } },
-          { id = "expanse", label = "The Shadow Expanse", x = 0.68, y = 0.50, w = 0.30, h = 0.32, subzones = { "the shadow expanse", "shadow expanse", "umbrinoth" } },
-        },
-        links = { { "raven", "expanse" } },
-        entrances = {
-          { x = 0.11, y = 0.50, label = "Back to Vor'danar Prison (Floor 2)", targetFloor = 2 },
-        },
-        bosses = {
-          { num = 8, name = "Sonya Darkhallow", x = 0.28, y = 0.62, note = "Seat of the Raven; drops Sonya's Darkened Glaive (Quel'Shalla chain)" },
-          { num = 9, name = "Umbrinoth",        x = 0.68, y = 0.63, note = "Secret Pit Lord boss; unlock via Sonya's Darkened Glaive / Quel'Shalla questline" },
-        },
-      },
-    },
-  },
-  {
-    id = "hyjal_summit",
-    name = "Hyjal Summit",
-    category = "raid",
-    customForever = true,
-    instanceID = 2981,
-    aliases = { "hyjal summit", "mount hyjal" },
-    levels = "60 (20-man)",
-    zone = "Mount Hyjal",
-    floors = {
-      {
-        name = "Summit & Verdant Labyrinth",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "entry",     label = "Hyjal Summit Approach", x = 0.20, y = 0.50, w = 0.22, h = 0.24, subzones = { "hyjal summit", "hyjal caverns", "bandalar" } },
-          { id = "labyrinth", label = "Verdant Labyrinth",     x = 0.52, y = 0.30, w = 0.26, h = 0.24, subzones = { "verdant labyrinth", "ancient of decay", "time-lost" } },
-          { id = "emerald",   label = "Emerald Antechamber",   x = 0.82, y = 0.30, w = 0.22, h = 0.24, subzones = { "emerald antechamber", "sylvestris", "stormwraith" } },
-          { id = "hub",       label = "Summit Crossroads",     x = 0.52, y = 0.68, w = 0.28, h = 0.20, subzones = { "the sunken monolith", "burial chamber" } },
-        },
-        links = {
-          { "entry", "hub" },
-          { "hub", "labyrinth" },
-          { "labyrinth", "emerald" },
-        },
-        entrances = {
-          { x = 0.05, y = 0.50, label = "Raid Entrance (Mount Hyjal — Nordrassil)" },
-          { x = 0.36, y = 0.84, label = "North Wing: To The Undergrove (Floor 2)", targetFloor = 2 },
-          { x = 0.52, y = 0.86, label = "Snow Wing: To Southern Peaks (Floor 3)", targetFloor = 3 },
-          { x = 0.68, y = 0.84, label = "Final Sanctum: To The Rootspire & Pinnacle (Floor 4)", targetFloor = 4 },
-        },
-        bosses = {
-          { num = 1, name = "Bandalar, Summit Guardian",  aliases = { "Bandalar" }, x = 0.20, y = 0.60, note = "Mandatory entrance gatekeeper; unlocks all three wings" },
-          { num = 2, name = "Ancient of Decay",           x = 0.45, y = 0.40, note = "Verdant Labyrinth wing (any wing order after Bandalar)" },
-          { num = 3, name = "Time-Lost Battalion",        x = 0.59, y = 0.40, note = "Verdant Labyrinth wing" },
-          { num = 4, name = "Sylvestris and Stormwraith", aliases = { "Sylvestris Dusksong", "Sylvestris", "Stormwraith" }, x = 0.82, y = 0.40, note = "Emerald Antechamber / Verdant Labyrinth end boss" },
-        },
-      },
-      {
-        name = "The Undergrove",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "u_entry", label = "Undergrove Tunnels", x = 0.22, y = 0.50, w = 0.22, h = 0.24, subzones = { "the undergrove", "undergrove", "gloomlurker" } },
-          { id = "u_mid",   label = "Abyssal Depths",     x = 0.52, y = 0.50, w = 0.24, h = 0.24, subzones = { "gharalis" } },
-          { id = "u_end",   label = "Haunted Cavern",     x = 0.82, y = 0.50, w = 0.22, h = 0.24, subzones = { "kathris" } },
-        },
-        links = { { "u_entry", "u_mid" }, { "u_mid", "u_end" } },
-        entrances = {
-          { x = 0.07, y = 0.50, label = "Back to Hyjal Summit Crossroads (Floor 1)", targetFloor = 1 },
-        },
-        bosses = {
-          { num = 5, name = "Old Gloomlurker",      x = 0.22, y = 0.60, note = "The Undergrove wing" },
-          { num = 6, name = "Gharalis the Abyssal", x = 0.52, y = 0.60, note = "The Undergrove wing" },
-          { num = 7, name = "Kathris the Haunted",  x = 0.82, y = 0.60, note = "The Undergrove wing end boss" },
-        },
-      },
-      {
-        name = "Southern Peaks",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "s_entry", label = "Southern Peaks Ridge", x = 0.22, y = 0.50, w = 0.22, h = 0.24, subzones = { "southern peaks", "anara", "eclipse" } },
-          { id = "s_mid",   label = "Altar of Ala'ro",      x = 0.52, y = 0.50, w = 0.24, h = 0.24, subzones = { "ala'ro", "minderel" } },
-          { id = "s_end",   label = "Stillwind Overlook",   x = 0.82, y = 0.50, w = 0.22, h = 0.24, subzones = { "stillwind" } },
-        },
-        links = { { "s_entry", "s_mid" }, { "s_mid", "s_end" } },
-        entrances = {
-          { x = 0.07, y = 0.50, label = "Back to Hyjal Summit Crossroads (Floor 1)", targetFloor = 1 },
-        },
-        bosses = {
-          { num = 8,  name = "Priestess of the Eclipse",  aliases = { "Anara Chillwind" }, x = 0.22, y = 0.60, note = "Southern Peaks (Anara Chillwind; watch Starfall & Lunar Marks)" },
-          { num = 9,  name = "The Restoration of Ala'ro", aliases = { "Elder Minderel", "Ala'ro" }, x = 0.52, y = 0.60, note = "Southern Peaks (Elder Minderel; heal Ala'ro to full)" },
-          { num = 10, name = "Tracker Stillwind",         x = 0.82, y = 0.60, note = "Southern Peaks wing end boss" },
-        },
-      },
-      {
-        name = "The Rootspire & Pinnacle",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "root",     label = "The Rootspire",       x = 0.24, y = 0.50, w = 0.22, h = 0.26, subzones = { "the rootspire", "rootspire", "council of thorns" } },
-          { id = "pinnacle", label = "Dreambound Pinnacle", x = 0.55, y = 0.50, w = 0.24, h = 0.26, subzones = { "dreambound pinnacle", "pinnacle of the dream", "nythus" } },
-          { id = "throne",   label = "Wild King's Seat",    x = 0.84, y = 0.50, w = 0.20, h = 0.26, subzones = { "wild king", "valdrus" } },
-        },
-        links = { { "root", "pinnacle" }, { "pinnacle", "throne" } },
-        entrances = {
-          { x = 0.07, y = 0.50, label = "Back to Hyjal Summit Crossroads (Floor 1)", targetFloor = 1 },
-        },
-        bosses = {
-          { num = 11, name = "Council of Thorns",     x = 0.24, y = 0.61, note = "The Rootspire (unlocks after clearing all three wings)" },
-          { num = 12, name = "Nythus the Dreambound", x = 0.55, y = 0.61, note = "Dreambound Pinnacle; watch Breath of Decay & Crushing Brambles" },
-          { num = 13, name = "The Wild King",         aliases = { "Valdrus Blackthorne" }, x = 0.84, y = 0.61, note = "Final boss (Valdrus Blackthorne — multi-form shapeshift encounter)" },
-        },
-      },
-    },
-  },
-
-  ---------------------------------------------------------------------------
-  -- WoW Forever Custom Dungeons (9 — all finalized)
-  ---------------------------------------------------------------------------
-  {
-    id = "hall_of_thanes",
-    name = "The Hall of Thanes",
-    category = "forever",
-    customForever = true,
-    instanceID = 3065,
-    aliases = { "hall of thanes", "the hall of thanes", "halls of thanes" },
-    levels = "13-20",
-    zone = "Ironforge (Dun Morogh)",
-    floors = {
-      {
-        name = "The Hall of Thanes",
-        wdtMap = {
-          cols = 2, rows = 2,
-          tiles = { 7726140, 7726146, 7726194, 7726200 },
-          u0 = 0.0975, v0 = 0.1050, u1 = 0.9225, v1 = 0.6550,
-          mask = "Interface\\AddOns\\MapsForever\\Media\\hall_of_thanes_mask.tga",
-        },
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "entry",     label = "Vault Entry",          x = 0.50, y = 0.74, w = 0.22, h = 0.16, subzones = { "the hall of thanes", "hall of thanes", "old ironforge" } },
-          { id = "anvilmar",  label = "Anvilmar's Rest",      x = 0.20, y = 0.55, w = 0.24, h = 0.22, subzones = { "anvilmar's rest", "anvilmar", "faldrim" } },
-          { id = "ingress",   label = "Dark Iron Ingress",    x = 0.80, y = 0.55, w = 0.24, h = 0.22, subzones = { "dark iron ingress", "ingress", "magmatus", "infurnus" } },
-          { id = "bridge",    label = "Keg Tunnels & Bridge", x = 0.50, y = 0.46, w = 0.22, h = 0.18, subzones = { "keg", "bridge", "plunder", "protector" } },
-          { id = "reliquary", label = "Reliquary of Kings",   x = 0.50, y = 0.18, w = 0.28, h = 0.20, subzones = { "reliquary of kings", "reliquary", "durgen", "dirgehammer" } },
-        },
-        links = {
-          { "entry", "anvilmar" },
-          { "entry", "ingress" },
-          { "entry", "bridge" },
-          { "anvilmar", "bridge" },
-          { "ingress", "bridge" },
-          { "bridge", "reliquary" },
-        },
-        entrances = {
-          { x = 0.487, y = 0.884, label = "Entrance (Old Ironforge Vault)" },
-        },
-        bosses = {
-          { num = 1, name = "Faldrim Anvilmar",   x = 0.488, y = 0.621, note = "Anvilmar's Rest; clear trash around platform first" },
-          { num = 2, name = "Magmatus",           aliases = { "Infurnus" }, x = 0.695, y = 0.430, note = "Dark Iron Ingress (encounter: Infurnus — kill Dark Iron Summoner first)" },
-          { num = 3, name = "Plunder",            x = 0.487, y = 0.466, note = "Keg Tunnels & Bridge; Protector Golem with AoE knockback" },
-          { num = 4, name = "Durgen Dirgehammer", x = 0.490, y = 0.120, note = "Reliquary of Kings (North final wing); check right-side vault for Treaty tablet" },
-        },
-      },
-    },
-  },
-  {
-    id = "ruins_of_lordaeron",
-    name = "Ruins of Lordaeron",
-    category = "forever",
-    customForever = true,
-    instanceID = 2999,
-    aliases = { "ruins of lordaeron" },
-    levels = "15-22",
-    zone = "Tirisfal Glades",
-    floors = {
-      {
-        name = "Ruins of Lordaeron",
-        wdtMap = {
-          cols = 3, rows = 2,
-          tiles = { 7255730, 7255736, 7255742, 7255748, 7255754, 7255760 },
-          u0 = 0.3057, v0 = 0.2596, u1 = 0.7264, v1 = 0.6803,
-        },
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "gate",      label = "Market Street",       x = 0.19, y = 0.50, w = 0.20, h = 0.22, subzones = { "ruins of lordaeron", "market street" } },
-          { id = "alley",     label = "King's Alley",        x = 0.49, y = 0.26, w = 0.24, h = 0.22, subzones = { "king's alley", "witherfang", "abandoned" } },
-          { id = "overlook",  label = "Lordamere Overlook",  x = 0.49, y = 0.74, w = 0.26, h = 0.22, subzones = { "lordamere overlook", "viktor", "bjork", "captain", "baron", "butcher", "the apothecarium", "royal quarter" } },
-          { id = "graveyard", label = "Lordaeron Graveyard", x = 0.81, y = 0.50, w = 0.22, h = 0.26, subzones = { "lordaeron graveyard", "rath'mael", "sewers", "canals" } },
-        },
-        links = {
-          { "gate", "alley" },
-          { "gate", "overlook" },
-          { "alley", "graveyard" },
-          { "overlook", "graveyard" },
-        },
-        entrances = {
-          { x = 0.631, y = 0.132, label = "Entrance (Tirisfal Glades / Undercity)" },
-        },
-        bosses = {
-          { num = 1, name = "Witherfang",        x = 0.783, y = 0.288, note = "King's Alley; drops Highly Toxic Strain" },
-          { num = 2, name = "The Baron",         aliases = { "The Butcher" }, x = 0.608, y = 0.868, note = "Southern crypt passage (encounter: The Butcher); drops Head of the Baron" },
-          { num = 3, name = "Viktor the Vile",   x = 0.278, y = 0.782, note = "Lordamere Overlook plaza" },
-          { num = 4, name = "The Abandoned",     x = 0.340, y = 0.591, note = "King's Alley crypt passage" },
-          { num = 5, name = "Bjork",             x = 0.233, y = 0.122, note = "Northwestern wall tower" },
-          { num = 6, name = "Rath'mael",         x = 0.402, y = 0.734, note = "Final boss in the walled Lordaeron Graveyard" },
-          { num = 7, name = "Lordaeron Captain", x = 0.463, y = 0.260, rare = true, note = "Rare spawn on the northern canal bridge (friendly to Alliance; Horde-killable)" },
-        },
-      },
-    },
-  },
-  {
-    id = "excavation_site",
-    name = "Excavation Site: Wetlands",
-    category = "forever",
-    customForever = true,
-    instanceID = 2998,
-    aliases = { "excavation site", "excavation site: wetlands" },
-    levels = "26-33",
-    zone = "Wetlands",
-    floors = {
-      {
-        name = "Excavation Site: Wetlands",
-        wdtMap = {
-          cols = 3, rows = 2,
-          tiles = { 7287260, 7287262, 7287264, 7287266, 7287268, 7287270 },
-          u0 = 0.2782, v0 = 0.2976, u1 = 0.9256, v1 = 0.9450,
-        },
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "marsh",    label = "Lost Marsh",           x = 0.20, y = 0.50, w = 0.22, h = 0.24, isWater = true, subzones = { "excavation site: wetlands", "lost marsh", "saltspine" } },
-          { id = "thicket",  label = "Stalker's Thicket",    x = 0.50, y = 0.26, w = 0.24, h = 0.22, subzones = { "stalker's thicket", "shadetooth" } },
-          { id = "dig",      label = "Lost Dig Site",        x = 0.50, y = 0.74, w = 0.24, h = 0.22, subzones = { "lost dig site", "highland horror" } },
-          { id = "guardian", label = "Site of the Guardian", x = 0.81, y = 0.50, w = 0.22, h = 0.26, subzones = { "site of the guardian", "relic guardian" } },
-        },
-        links = {
-          { "marsh", "thicket" },
-          { "marsh", "dig" },
-          { "thicket", "guardian" },
-          { "dig", "guardian" },
-        },
-        entrances = {
-          { x = 0.868, y = 0.297, label = "Entrance (Above Whelgar's Excavation, Wetlands)" },
-        },
-        bosses = {
-          { num = 1, name = "Saltspine",       x = 0.559, y = 0.395, note = "White crocolisk patrolling Lost Marsh" },
-          { num = 2, name = "Shadetooth",      x = 0.330, y = 0.521, note = "Giant violet raptor leading Stalker's Thicket" },
-          { num = 3, name = "Highland Horror", x = 0.132, y = 0.438, note = "Optional boss in the Lost Dig Site" },
-          { num = 4, name = "Relic Guardian",  x = 0.383, y = 0.703, note = "Final boss: Titan stone construct at Site of the Guardian" },
-        },
-      },
-    },
-  },
-  {
     id = "city_of_dalaran",
     name = "City of Dalaran",
     category = "forever",
@@ -1731,6 +1359,7 @@ local LIST = {
     floors = {
       {
         name = "The Underbelly (Sewers)",
+        tileBase = "Interface\\WorldMap\\DalaranCity\\DalaranCity2_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1742,20 +1371,16 @@ local LIST = {
         links = { { "sewer_in", "underbelly" }, { "underbelly", "ascent" } },
         entrances = {
           { x = 0.07, y = 0.50, label = "Sewer Entrance (Alterac Mountains)" },
-          { x = 0.84, y = 0.35, label = "Up to City of Dalaran Streets (Floor 2)", targetFloor = 2 },
+          { x = 0.683, y = 0.508, label = "Up to City of Dalaran Streets (Floor 2)", targetFloor = 2 },
         },
         bosses = {
-          { num = 1, name = "Atrexis the Grave Knight", x = 0.49, y = 0.61, note = "Ritual circle in The Underbelly with Kirin Tor Necromancers (disarms)" },
-          { num = 2, name = "Lyn the Ignored",          x = 0.61, y = 0.61, rare = true, note = "Rare elite in The Underbelly" },
+          { num = 1, name = "Atrexis the Grave Knight", x = 0.4911, y = 0.452, note = "Ritual circle in The Underbelly with Kirin Tor Necromancers (disarms)" },
+          { num = 2, name = "Lyn the Ignored",          x = 0.6197, y = 0.1522, rare = true, note = "Rare elite in The Underbelly" },
         },
       },
       {
         name = "City of Dalaran (Streets)",
-        wdtMap = {
-          cols = 3, rows = 2,
-          tiles = { 6982332, 6982328, 6982395, 6982439, 6982441, 6982489 },
-          u0 = 0.1883, v0 = 0.0150, u1 = 0.7583, v1 = 0.5850,
-        },
+        tileBase = "Interface\\WorldMap\\DalaranCity\\DalaranCity1_",
         texture = nil,
         hasTexture = false,
         aspect = DEFAULT_ASPECT,
@@ -1772,307 +1397,15 @@ local LIST = {
           { "exchange", "citadel" },
         },
         entrances = {
-          { x = 0.531, y = 0.569, label = "Down to The Underbelly Sewers (Floor 1)", targetFloor = 1 },
+          { x = 0.6063, y = 0.5013, label = "Down to The Underbelly Sewers (Floor 1)", targetFloor = 1 },
         },
         bosses = {
-          { num = 3, name = "Arcane Anomaly",        x = 0.594, y = 0.734, note = "Round terrace past sewer exit; Arcane Bolt & Focal Blast" },
-          { num = 4, name = "Fel Ancient",           x = 0.496, y = 0.453, note = "Fel-touched treant in Fel Grove" },
-          { num = 5, name = "Arcanic Enigma",        aliases = { "Mana Wraith", "Mana Elemental" }, x = 0.637, y = 0.313, note = "Arcane spirit patrolling Dalaran streets" },
-          { num = 6, name = "Unstable Sentinel",     x = 0.558, y = 0.257, note = "Arcane golem by Magus Commerce Exchange; 25 yd Malfunction" },
-          { num = 7, name = "Mana Devourer",         aliases = { "Mana Elemental" }, x = 0.455, y = 0.698, note = "Magus Commerce Exchange / Arcane District" },
-          { num = 8, name = "Shade of the Archmage", x = 0.418, y = 0.144, note = "Final boss in the Purple Parlor of The Violet Citadel; stay inside room" },
-        },
-      },
-    },
-  },
-  {
-    id = "the_drowned_city",
-    name = "The Drowned City",
-    category = "forever",
-    customForever = true,
-    instanceID = 2970,
-    aliases = { "the drowned city", "drowned city", "i'lalai" },
-    levels = "35-42",
-    zone = "Stranglethorn Vale",
-    floors = {
-      {
-        name = "The Drowned City",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "hollow",   label = "Sunken Hollow",        x = 0.20, y = 0.30, w = 0.22, h = 0.22, isWater = true, subzones = { "the drowned city", "sunken hollow", "zul'alai" } },
-          { id = "shrine",   label = "Flooded Shrine",       x = 0.22, y = 0.72, w = 0.22, h = 0.22, isWater = true, subzones = { "flooded shrine", "var'taka", "zin'aka" } },
-          { id = "ship",     label = "The Unsinkable",       x = 0.52, y = 0.26, w = 0.24, h = 0.22, isWater = true, subzones = { "the unsinkable", "dreadrise", "gill" } },
-          { id = "archives", label = "Deep Archives & Dais", x = 0.56, y = 0.72, w = 0.32, h = 0.24, isWater = true, subzones = { "deep archives", "abyssal dais", "deathless", "umbra", "braxton" } },
-          { id = "amp",      label = "Eternal Amphitheater", x = 0.84, y = 0.44, w = 0.18, h = 0.24, subzones = { "eternal amphitheater", "altar of the serpent", "min'loth" } },
-        },
-        links = {
-          { "hollow", "shrine" },
-          { "hollow", "ship" },
-          { "shrine", "archives" },
-          { "ship", "amp" },
-          { "archives", "amp" },
-        },
-        entrances = {
-          { x = 0.05, y = 0.30, label = "Underwater Entrance (Stranglethorn Vale)" },
-          { x = 0.84, y = 0.62, label = "To Atal'Byzal / Altar of the Serpent (Floor 2)", targetFloor = 2 },
-        },
-        bosses = {
-          { num = 1, name = "Zul'Alai",             x = 0.20, y = 0.39, note = "Undead Gurubashi troll in Sunken Hollow; enrages at low health" },
-          { num = 2, name = "Var'Taka",             aliases = { "Zin'aka" }, x = 0.22, y = 0.81, note = "Brinescale naga leader at Flooded Shrine" },
-          { num = 3, name = "Captain Dreadrise",    x = 0.46, y = 0.35, note = "Wrecked pirate ship The Unsinkable; break bubbles" },
-          { num = 4, name = "Gill",                 x = 0.58, y = 0.35, rare = true, note = "Rare spawn in the drowned ruins" },
-          { num = 5, name = "Deathless Guardians",  aliases = { "Deathless Marrow" }, x = 0.45, y = 0.82, note = "Deep Archives / Abyssal Dais (Deathless Marrow)" },
-          { num = 6, name = "Umbra",                x = 0.56, y = 0.82, rare = true, note = "Rare spawn in Deep Archives" },
-          { num = 7, name = "Pyromancer Braxton",   aliases = { "\"Pyromancer\" Braxton" }, x = 0.67, y = 0.82, rare = true, note = "Rare fire mage spawn" },
-          { num = 8, name = "Min'loth the Serpent", aliases = { "Min'loth" }, x = 0.84, y = 0.54, note = "Final boss at the Altar of the Serpent / Eternal Amphitheater" },
-        },
-      },
-      {
-        name = "Atal'Byzal",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "sanctum", label = "Atal'Byzal Sanctum", x = 0.28, y = 0.50, w = 0.24, h = 0.26, subzones = { "atal'byzal", "ataal'byzal" } },
-          { id = "altar",   label = "Atal'Byzal Depths",  x = 0.68, y = 0.50, w = 0.30, h = 0.30, isWater = true, subzones = { "atal'byzal depths", "primeval" } },
-        },
-        links = { { "sanctum", "altar" } },
-        entrances = {
-          { x = 0.10, y = 0.50, label = "Back to The Drowned City (Floor 1)", targetFloor = 1 },
-        },
-        bosses = {
-          { num = 9, name = "Primeval Elemental", x = 0.68, y = 0.63, note = "Elemental encounter in the lower Atal'Byzal chamber" },
-        },
-      },
-    },
-  },
-  {
-    id = "kroldok_stronghold",
-    name = "Krol'dok Stronghold",
-    category = "forever",
-    customForever = true,
-    instanceID = 3039,
-    aliases = { "krol'dok stronghold", "kroldok stronghold", "kroldok" },
-    levels = "40-47",
-    zone = "The Riverglades",
-    floors = {
-      {
-        name = "Krol'dok Stronghold",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "entry",   label = "Stronghold Gate",     x = 0.15, y = 0.50, w = 0.16, h = 0.22, subzones = { "krol'dok stronghold", "kroldok" } },
-          { id = "camp",    label = "Workshops & Pens",    x = 0.39, y = 0.26, w = 0.24, h = 0.22, subzones = { "grox", "kroog", "workshop" } },
-          { id = "barrack", label = "Twilight Encampment", x = 0.39, y = 0.74, w = 0.24, h = 0.22, subzones = { "zarmok", "ashka", "twilight" } },
-          { id = "inner",   label = "Inner Passages",      x = 0.65, y = 0.50, w = 0.22, h = 0.24, subzones = { "toof", "nar'gurk" } },
-          { id = "keep",    label = "Overlord's Keep",     x = 0.88, y = 0.50, w = 0.18, h = 0.24, subzones = { "mugg", "keep" } },
-        },
-        links = {
-          { "entry", "camp" },
-          { "entry", "barrack" },
-          { "camp", "inner" },
-          { "barrack", "inner" },
-          { "inner", "keep" },
-        },
-        entrances = {
-          { x = 0.04, y = 0.50, label = "Entrance (Northern Riverglades)" },
-        },
-        bosses = {
-          { num = 1, name = "Slavecrusher Grox",         x = 0.33, y = 0.35, note = "Outer workshops; watch fleeing adds" },
-          { num = 2, name = "Kroog",                     x = 0.45, y = 0.35, rare = true, note = "Rare spawn in the outer yard" },
-          { num = 3, name = "Twilight Commander Zarmok", aliases = { "Zarmok" }, x = 0.33, y = 0.83, note = "Twilight encampment" },
-          { num = 4, name = "War Handler Ashka",         aliases = { "Handler Ashka" }, x = 0.45, y = 0.83, note = "Warg handler; watch bleeds & fears (encounter: Handler Ashka)" },
-          { num = 5, name = "Bossman Toof",              aliases = { "Boss Toof", "Boss Kof" }, x = 0.60, y = 0.60, note = "Kill shamans first" },
-          { num = 6, name = "Nar'gurk",                  x = 0.70, y = 0.60, note = "Guards the inner stronghold passages" },
-          { num = 7, name = "Overlord Mugg",             aliases = { "Overseer Mugg" }, x = 0.88, y = 0.60, note = "Final boss in Overlord's Keep (encounter: Overseer Mugg)" },
-        },
-      },
-    },
-  },
-  {
-    id = "alcaz_prison",
-    name = "Alcaz Prison",
-    category = "forever",
-    customForever = true,
-    instanceID = 2994,
-    aliases = { "alcaz prison", "alcaz island prison" },
-    levels = "48-55",
-    zone = "Dustwallow Marsh",
-    floors = {
-      {
-        name = "Detention Cellblocks",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "cellar", label = "Cellar Entry",      x = 0.19, y = 0.50, w = 0.20, h = 0.24, subzones = { "alcaz prison", "cellar" } },
-          { id = "naga",   label = "Flooded Naga Wing", x = 0.52, y = 0.28, w = 0.26, h = 0.24, isWater = true, subzones = { "naga wing", "ca'zass", "tidemistress" } },
-          { id = "defias", label = "Defias Cellblock",  x = 0.52, y = 0.72, w = 0.26, h = 0.24, subzones = { "cellblock", "wrex", "questioner" } },
-          { id = "stairs", label = "Vault Stairwell",   x = 0.83, y = 0.50, w = 0.18, h = 0.24, subzones = { "stairwell" } },
-        },
-        links = {
-          { "cellar", "naga" },
-          { "cellar", "defias" },
-          { "naga", "stairs" },
-          { "defias", "stairs" },
-        },
-        entrances = {
-          { x = 0.05, y = 0.50, label = "Cellar Entrance (Alcaz Island, Dustwallow Marsh)" },
-          { x = 0.83, y = 0.34, label = "To High-Security Vaults (Floor 2)", targetFloor = 2 },
-        },
-        bosses = {
-          { num = 1, name = "Tidemistress Ca'zass", aliases = { "Ca'zass" }, x = 0.52, y = 0.38, note = "Flooded naga wing" },
-          { num = 2, name = "Overseer Wrex",        aliases = { "Wrex" }, x = 0.46, y = 0.82, note = "Defias cellblock warden" },
-          { num = 3, name = "The Questioner",       aliases = { "Questioner" }, x = 0.58, y = 0.82, note = "Defias interrogation wing" },
-        },
-      },
-      {
-        name = "High-Security Vaults",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "hall",  label = "Interrogation Hall", x = 0.30, y = 0.50, w = 0.26, h = 0.26, subzones = { "interrogation", "katerina" } },
-          { id = "vault", label = "Dragon's Vault",     x = 0.70, y = 0.50, w = 0.28, h = 0.28, subzones = { "dragon's vault", "blazeroar", "zarla" } },
-        },
-        links = { { "hall", "vault" } },
-        entrances = {
-          { x = 0.11, y = 0.50, label = "Back to Detention Cellblocks (Floor 1)", targetFloor = 1 },
-        },
-        bosses = {
-          { num = 4, name = "Katerina the Cleaner", aliases = { "Katerina" }, x = 0.30, y = 0.61, note = "Watch Grievous Garrote bleeds" },
-          { num = 5, name = "Blazeroar",            aliases = { "Zarla Ober" }, x = 0.70, y = 0.62, note = "Final dragon encounter in the deep vault" },
-        },
-      },
-    },
-  },
-  {
-    id = "blackmaw_hold",
-    name = "Blackmaw Hold",
-    category = "forever",
-    customForever = true,
-    instanceID = 2974,
-    aliases = { "blackmaw hold", "blackmaw" },
-    levels = "55-60",
-    zone = "Azshara",
-    floors = {
-      {
-        name = "Blackmaw Grove & Outer Wings",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "grove",      label = "Blackmaw Grove",      x = 0.22, y = 0.50, w = 0.22, h = 0.24, subzones = { "blackmaw hold", "blackmaw grove", "behemoth", "moontouched" } },
-          { id = "grotto",     label = "Festering Grotto",    x = 0.54, y = 0.24, w = 0.26, h = 0.22, subzones = { "festering grotto", "withermaw", "tunnelweb" } },
-          { id = "thicket",    label = "Bonesnout's Thicket", x = 0.54, y = 0.76, w = 0.26, h = 0.22, subzones = { "bonesnout's thicket", "bonesnout", "gortek" } },
-          { id = "stillwater", label = "Blackmaw Stillwater", x = 0.83, y = 0.50, w = 0.22, h = 0.26, isWater = true, subzones = { "blackmaw stillwater", "bloodmane", "mopes" } },
-        },
-        links = {
-          { "grove", "grotto" },
-          { "grove", "thicket" },
-          { "grotto", "stillwater" },
-          { "thicket", "stillwater" },
-        },
-        entrances = {
-          { x = 0.06, y = 0.50, label = "Entrance (Azshara Furbolg Gate)" },
-          { x = 0.83, y = 0.32, label = "To Defiled Peak & Deep Caverns (Floor 2)", targetFloor = 2 },
-        },
-        bosses = {
-          { num = 1, name = "Blackmaw Behemoth",      x = 0.17, y = 0.60, note = "Blackmaw Grove; focus Clawbert first (frenzies Behemoth)" },
-          { num = 2, name = "Moontouched Wanderer",   x = 0.27, y = 0.60, rare = true, note = "Rare spawn in Blackmaw Grove" },
-          { num = 3, name = "Withermaw",              x = 0.48, y = 0.33, note = "Festering Grotto; heavy tank fears (Fear Ward / Tremor Totem)" },
-          { num = 4, name = "Tunnelweb Matriarch",    x = 0.60, y = 0.33, rare = true, note = "Rare spider in Festering Grotto" },
-          { num = 5, name = "Bonesnout the Unbroken", aliases = { "Bonesnout" }, x = 0.48, y = 0.85, note = "Bonesnout's Thicket; clear Legashi Ritualists to strip shield" },
-          { num = 6, name = "Gortek the Apprentice",  aliases = { "Gortek" }, x = 0.60, y = 0.85, rare = true, note = "Rare spawn in the outer caves" },
-          { num = 7, name = "Elder Shaman Bloodmane", aliases = { "Bloodmane" }, x = 0.78, y = 0.61, note = "Blackmaw Stillwater; Chain Lightning & Feral Spirits" },
-          { num = 8, name = "Mopes",                  x = 0.88, y = 0.61, rare = true, note = "Rare spawn near Blackmaw Stillwater" },
-        },
-      },
-      {
-        name = "Defiled Peak & Deep Caverns",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "cave",    label = "Lower Caverns",   x = 0.24, y = 0.50, w = 0.24, h = 0.26, subzones = { "the cave", "impaan", "sabella" } },
-          { id = "sanctum", label = "Profane Sanctum", x = 0.55, y = 0.50, w = 0.24, h = 0.26, subzones = { "profane sanctum", "unbound spirit" } },
-          { id = "peak",    label = "Defiled Peak",    x = 0.84, y = 0.50, w = 0.20, h = 0.26, subzones = { "defiled peak", "varrox", "bleakhoof" } },
-        },
-        links = { { "cave", "sanctum" }, { "sanctum", "peak" } },
-        entrances = {
-          { x = 0.07, y = 0.50, label = "Back to Blackmaw Grove (Floor 1)", targetFloor = 1 },
-        },
-        bosses = {
-          { num = 9,  name = "Impaan the Imprisoner", aliases = { "Impaan" }, x = 0.19, y = 0.61, note = "Burn imps immediately to drop damage reduction" },
-          { num = 10, name = "Sabella No-Eyes",       aliases = { "Sabella" }, x = 0.29, y = 0.61, rare = true, note = "Rare spawn in the deep caverns" },
-          { num = 11, name = "Unbound Spirit",        x = 0.55, y = 0.61, note = "Destroy Profane Totems channeled by adds" },
-          { num = 12, name = "Varrox Bleakhoof",      aliases = { "Varrox" }, x = 0.84, y = 0.61, note = "Final boss at Defiled Peak; dodge Nightmare Detonation & interrupt" },
-        },
-      },
-    },
-  },
-  {
-    id = "shapers_terrace",
-    name = "The Shaper's Terrace",
-    category = "forever",
-    customForever = true,
-    instanceID = 3001,
-    aliases = { "shaper's terrace", "the shaper's terrace", "shapers terrace" },
-    levels = "58-60",
-    zone = "Un'Goro Crater",
-    floors = {
-      {
-        name = "The Shaper's Terrace",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "plateau", label = "Shaper's Plateau",         x = 0.19, y = 0.50, w = 0.20, h = 0.24, subzones = { "the shaper's terrace", "shaper's plateau", "walk of communion", "titanosaur" } },
-          { id = "plains",  label = "Verdant Plains & Gardens", x = 0.50, y = 0.24, w = 0.30, h = 0.22, subzones = { "the verdant plains", "botanical grounds", "ravasaur", "izha'rel", "tor'rel", "venomridge", "thunderhoof" } },
-          { id = "tarpits", label = "Tar Pits & Ruby Spring",   x = 0.50, y = 0.76, w = 0.30, h = 0.22, isWater = true, subzones = { "lost tar pits", "ruby spring", "direhorn", "cinder", "king op" } },
-          { id = "pillar",  label = "Pillar of Assimilation",   x = 0.83, y = 0.50, w = 0.22, h = 0.26, subzones = { "pillar of assimilation", "nanaya" } },
-        },
-        links = {
-          { "plateau", "plains" },
-          { "plateau", "tarpits" },
-          { "plains", "pillar" },
-          { "tarpits", "pillar" },
-        },
-        entrances = {
-          { x = 0.04, y = 0.50, label = "Entrance (North Rim, Un'Goro Crater)" },
-          { x = 0.83, y = 0.32, label = "Up to Crystalline Highlands / Prismatic Talus (Floor 2)", targetFloor = 2 },
-        },
-        bosses = {
-          { num = 1,  name = "Titanosaur",         x = 0.19, y = 0.60, note = "Roaming devilsaur along Shaper's Plateau (mounts allowed inside)" },
-          { num = 2,  name = "Ravasaur Hunters",   aliases = { "Izha'Rel and Tor'Rel", "Izha'Rel", "Tor'Rel" }, x = 0.41, y = 0.33, note = "Izha'Rel & Tor'Rel raptor duo in the northern gardens" },
-          { num = 3,  name = "Venomridge",         x = 0.50, y = 0.33, note = "Verdant Plains / Botanical Grounds" },
-          { num = 4,  name = "Thunderhoof",        x = 0.59, y = 0.33, note = "Verdant Plains ridge" },
-          { num = 5,  name = "Direhorn Matriarch", x = 0.41, y = 0.85, note = "South rim / Lost Tar Pits" },
-          { num = 6,  name = "Cinder",             x = 0.50, y = 0.85, note = "Red Power Crystal Archival Panel (West Ridge / Ruby Spring)" },
-          { num = 7,  name = "King Op",            x = 0.59, y = 0.85, rare = true, note = "Rare spawn on the terrace" },
-          { num = 11, name = "Nanaya",             x = 0.83, y = 0.61, note = "Final boss at Pillar of Assimilation (awaken via Titan Panel)" },
-        },
-      },
-      {
-        name = "Crystalline Highlands",
-        texture = nil,
-        hasTexture = false,
-        aspect = DEFAULT_ASPECT,
-        rooms = {
-          { id = "causeway",  label = "Highlands Causeway",    x = 0.28, y = 0.50, w = 0.26, h = 0.26, subzones = { "the highlands causeway", "watcher's overlook", "snowtalon" } },
-          { id = "highlands", label = "Crystalline Highlands", x = 0.69, y = 0.50, w = 0.30, h = 0.28, subzones = { "crystalline highlands", "prismatic talus", "bolt", "vitrix" } },
-        },
-        links = { { "causeway", "highlands" } },
-        entrances = {
-          { x = 0.09, y = 0.50, label = "Back to The Shaper's Terrace (Floor 1)", targetFloor = 1 },
-        },
-        bosses = {
-          { num = 8,  name = "Snowtalon", x = 0.28, y = 0.61, note = "Blue Power Crystal Panel behind NW waterfall cave" },
-          { num = 9,  name = "Bolt",      x = 0.62, y = 0.62, note = "Crystalline Highlands / Prismatic Talus crystal console" },
-          { num = 10, name = "Vitrix",    x = 0.76, y = 0.62, note = "Crystalline Highlands crystal console" },
+          { num = 3, name = "Arcane Anomaly",        x = 0.7284, y = 0.4568, note = "Round terrace past sewer exit; Arcane Bolt & Focal Blast" },
+          { num = 4, name = "Fel Ancient",           x = 0.4971, y = 0.4707, note = "Fel-touched treant in Fel Grove" },
+          { num = 5, name = "Arcanic Enigma",        aliases = { "Mana Wraith", "Mana Elemental" }, x = 0.4746, y = 0.2179, note = "Arcane spirit patrolling Dalaran streets" },
+          { num = 6, name = "Unstable Sentinel",     x = 0.4075, y = 0.3376, note = "Arcane golem by Magus Commerce Exchange; 25 yd Malfunction" },
+          { num = 7, name = "Mana Devourer",         aliases = { "Mana Elemental" }, x = 0.6442, y = 0.6529, note = "Magus Commerce Exchange / Arcane District" },
+          { num = 8, name = "Shade of the Archmage", x = 0.2255, y = 0.4664, note = "Final boss in the Purple Parlor of The Violet Citadel; stay inside room" },
         },
       },
     },
@@ -2082,9 +1415,6 @@ local LIST = {
 DD.LIST = LIST
 
 local BY_ID = {}
-for _, d in ipairs(LIST) do
-  BY_ID[d.id] = d
-end
 
 function DD:GetById(id)
   return id and BY_ID[id] or nil
@@ -2133,7 +1463,9 @@ end
 -- Pre-normalize keywords, aliases, labels, boss index, and instanceID lookup once at load
 -- so runtime matching does zero :lower() or table allocations.
 local BY_INSTANCE_ID = {}
-for _, d in ipairs(LIST) do
+
+local function IndexDungeon(d)
+  BY_ID[d.id] = d
   d.nameLow = Normalize(d.name)
   if d.instanceID and d.instanceID > 0 then
     local bucket = BY_INSTANCE_ID[d.instanceID]
@@ -2195,6 +1527,8 @@ for _, d in ipairs(LIST) do
   end
   d._bossIndex = bossIndex
 end
+
+for _, d in ipairs(LIST) do IndexDungeon(d) end
 
 function DD:FindByInstance(instanceID, instanceName, subzoneText)
   local sub = Normalize(subzoneText)
@@ -2325,32 +1659,19 @@ local WORLD_ENTRANCES = {
     { x = 0.145, y = 0.135, dungeonId = "blackfathom_deeps" },
   },
   [1453] = { -- Stormwind City
-    { x = 0.410, y = 0.560, dungeonId = "the_stockade" },
+    { x = 0.504, y = 0.662, dungeonId = "the_stockade" },
   },
   [1426] = { -- Dun Morogh
     { x = 0.244, y = 0.398, dungeonId = "gnomeregan" },
   },
   [1420] = { -- Tirisfal Glades
     { x = 0.851, y = 0.314, dungeonId = "scarlet_monastery" },
-    { x = 0.634, y = 0.674, dungeonId = "ruins_of_lordaeron", label = "Ruins of Lordaeron", note = "Entrance inside the ruined capital above Undercity" },
-  },
-  [1455] = { -- Ironforge
-    { x = 0.278, y = 0.479, dungeonId = "hall_of_thanes", label = "The Hall of Thanes", note = "Old Ironforge vault beneath Ironforge (enter via High Seat)" },
-  },
-  [1458] = { -- Undercity
-    { x = 0.725, y = 0.114, dungeonId = "ruins_of_lordaeron", label = "Ruins of Lordaeron", note = "Ruins entrance above Undercity" },
-  },
-  [1437] = { -- Wetlands
-    { x = 0.478, y = 0.562, dungeonId = "excavation_site", label = "Excavation Site: Wetlands", note = "Titan dig site above Whelgar's Excavation" },
   },
   [1416] = { -- Alterac Mountains
     { x = 0.085, y = 0.593, dungeonId = "city_of_dalaran", label = "City of Dalaran", note = "Enter through the city sewers (requires attunement)" },
   },
   [1418] = { -- Badlands
     { x = 0.431, y = 0.133, dungeonId = "uldaman" },
-  },
-  [1446] = { -- Tanaris
-    { x = 0.387, y = 0.200, dungeonId = "zul_farrak" },
   },
   [1443] = { -- Desolace
     { x = 0.292, y = 0.625, dungeonId = "maraudon" },
@@ -2374,28 +1695,12 @@ local WORLD_ENTRANCES = {
   [1422] = { -- Western Plaguelands
     { x = 0.692, y = 0.728, dungeonId = "scholomance" },
   },
-  [1434] = { -- Stranglethorn Vale
-    { x = 0.214, y = 0.279, dungeonId = "the_drowned_city", label = "The Drowned City", note = "Underwater entrance off Stranglethorn coast (west of Grom'gol)" },
-  },
-  [2548] = { -- The Riverglades
-    { x = 0.375, y = 0.373, dungeonId = "kroldok_stronghold", label = "Krol'dok Stronghold", note = "Northern Riverglades, on the hill above Sunnyglade" },
-  },
   [1445] = { -- Dustwallow Marsh
     { x = 0.525, y = 0.765, dungeonId = "onyxias_lair", isRaid = true },
-    { x = 0.753, y = 0.141, dungeonId = "alcaz_prison", label = "Alcaz Prison", note = "Cellar of the northern prison building on Alcaz Island" },
-  },
-  [1447] = { -- Azshara
-    { x = 0.386, y = 0.332, dungeonId = "blackmaw_hold", label = "Blackmaw Hold", note = "Furbolg gate in northwestern Azshara" },
-  },
-  [1449] = { -- Un'Goro Crater
-    { x = 0.481, y = 0.061, dungeonId = "shapers_terrace", label = "The Shaper's Terrace", note = "Northern rim above Marshal's Refuge — climb stairs to the Titan temple" },
   },
   [2482] = { -- Mount Hyjal
-    { x = 0.898, y = 0.327, dungeonId = "hyjal_summit", label = "Hyjal Summit", note = "20-Player Raid near Nordrassil", isRaid = true },
-    { x = 0.689, y = 0.625, dungeonId = "the_barrow_deeps", label = "The Barrow Deeps", note = "10-Player Raid (Mount Hyjal Entrance)", isRaid = true },
   },
   [1452] = { -- Winterspring
-    { x = 0.498, y = 0.472, dungeonId = "the_barrow_deeps", label = "The Barrow Deeps", note = "10-Player Raid (Winterspring Entrance)", isRaid = true },
   },
 }
 
@@ -2421,4 +1726,48 @@ function DD:FindByName(name)
     end
   end
   return nil
+end
+
+---------------------------------------------------------------------------
+-- External dungeon registration (maps-forever-pack)
+-- The nine custom-map dungeons live entirely in the pack addon -- artwork
+-- and data together -- and register themselves from there at load. Without
+-- the pack they do not exist here at all: unlisted, unpinned, unrendered.
+---------------------------------------------------------------------------
+function DD:RegisterExternalDungeons(dungeons, entrances)
+  if type(dungeons) == "table" then
+    for _, d in ipairs(dungeons) do
+      if type(d) == "table" and d.id and not BY_ID[d.id] then
+        LIST[#LIST + 1] = d
+        IndexDungeon(d)
+      end
+    end
+  end
+  if type(entrances) == "table" then
+    for mapID, entries in pairs(entrances) do
+      if type(entries) == "table" then
+        local zone = WORLD_ENTRANCES[mapID]
+        if not zone then
+          zone = {}
+          WORLD_ENTRANCES[mapID] = zone
+        end
+        for _, e in ipairs(entries) do
+          local dup = false
+          for _, existing in ipairs(zone) do
+            if existing.dungeonId == e.dungeonId and existing.x == e.x and existing.y == e.y then
+              dup = true
+              break
+            end
+          end
+          if not dup then zone[#zone + 1] = e end
+        end
+      end
+    end
+  end
+end
+
+-- Called by maps-forever-pack's Data.lua. The pack lists MapsForever as an
+-- optional dependency, so this file has already run when the pack loads.
+MapsForever_RegisterPackDungeons = function(dungeons, entrances)
+  DD:RegisterExternalDungeons(dungeons, entrances)
 end

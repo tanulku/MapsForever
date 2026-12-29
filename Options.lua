@@ -227,9 +227,10 @@ end
 ---------------------------------------------------------------------------
 local function Build()
   frame = CreateFrame("Frame", "MapsForeverOptions", UIParent, "BackdropTemplate")
-  frame:SetSize(720, 496)
+  frame:SetSize(720, 528)
   frame:SetPoint("CENTER", 0, 30)
-  frame:SetFrameStrata("DIALOG")
+  -- One strata above the map window (MEDIUM) so the map stays behind this panel.
+  frame:SetFrameStrata("HIGH")
   frame:SetToplevel(true)
   frame:SetClampedToScreen(true)
   frame:SetMovable(true)
@@ -276,7 +277,7 @@ local function Build()
   -- Section 1: World & Cave Map
   local h = Heading(page, "World & Cave Map", 20, -16, 664)
 
-  local mapToggleBtn = Button(page, "Open Map", 94, function()
+  local mapToggleBtn = Button(page, "Open Map", 144, function()
     if ns.WorldMap then ns.WorldMap:Toggle() end
   end)
   mapToggleBtn:SetPoint("TOPLEFT", h, "BOTTOMLEFT", 0, -12)
@@ -287,15 +288,9 @@ local function Build()
   AttachTooltip(mapToggleBtn, "Open or close Maps Forever's floating map window (leaves Blizzard's M map untouched). Also /maps or /mf.")
   Track(mapToggleBtn)
 
-  local browseBtn = Button(page, "Browse Dungeons", 122, function()
-    if ns.WorldMap then ns.WorldMap:OpenDungeonPicker() end
-  end)
-  browseBtn:SetPoint("LEFT", mapToggleBtn, "RIGHT", 10, 0)
-  AttachTooltip(browseBtn, "Open the floating map directly to the Dungeon Browser (29 Dungeons, 3 Raids). Also /maps dungeons.")
-
   local mapSize = CreateFrame("Frame", nil, page)
   mapSize:SetSize(142, 22)
-  mapSize:SetPoint("LEFT", browseBtn, "RIGHT", 16, 0)
+  mapSize:SetPoint("TOPLEFT", h, "BOTTOMLEFT", 221, -12)
   mapSize:EnableMouse(true)
   local mapSizeLbl = Text(mapSize, 12, C.INK)
   mapSizeLbl:SetPoint("LEFT")
@@ -308,21 +303,21 @@ local function Build()
   local mapSizeMinus = Button(mapSize, "-", 24)
   mapSizeMinus:SetPoint("RIGHT", mapSizeVal, "LEFT", -4, 0)
   function mapSize:Refresh()
-    local w = (ns.db and tonumber(ns.db.worldMapWidth)) or 480
+    local w = (ns.db and tonumber(ns.db.worldMapWidth)) or 440
     mapSizeVal:SetText(math.floor(w + 0.5) .. "px")
   end
   local function BumpMapWidth(d)
-    local cur = (ns.db and tonumber(ns.db.worldMapWidth)) or 480
+    local cur = (ns.db and tonumber(ns.db.worldMapWidth)) or 440
     if ns.WorldMap then ns.WorldMap:SetWidth(cur + d) end
   end
   mapSizeMinus:SetScript("OnClick", function() BumpMapWidth(-40) end)
   mapSizePlus:SetScript("OnClick", function() BumpMapWidth(40) end)
-  AttachTooltip(mapSize, "Floating map width (260-960 px). You can also drag the gold bottom-right corner grip.")
+  AttachTooltip(mapSize, "Floating map width (260-440 px). You can also drag the gold bottom-right corner grip.")
   Track(mapSize)
 
   local mapAlpha = CreateFrame("Frame", nil, page)
   mapAlpha:SetSize(148, 22)
-  mapAlpha:SetPoint("LEFT", mapSize, "RIGHT", 14, 0)
+  mapAlpha:SetPoint("TOPLEFT", h, "BOTTOMLEFT", 442, -12)
   mapAlpha:EnableMouse(true)
   local mapAlphaLbl = Text(mapAlpha, 12, C.INK)
   mapAlphaLbl:SetPoint("LEFT")
@@ -347,37 +342,12 @@ local function Build()
   AttachTooltip(mapAlpha, "Floating map opacity (10%-100%, in 5% steps). Also adjustable with - / + in the hover header.")
   Track(mapAlpha)
 
-  local mapReset = Button(page, "Reset", 66, function()
-    if ns.WorldMap then ns.WorldMap:Reset() end
-  end)
-  mapReset:SetPoint("LEFT", mapAlpha, "RIGHT", 14, 0)
-  AttachTooltip(mapReset, "Reset map size (480 px), opacity (100%), and position.")
-
   local autoCaves = Track(Check(page, "Auto-switch to open-world cave & mine maps", "autoSwitchCaves",
     "When you walk inside a Classic cave, mine, or pre-instance approach (Deadmines exterior, Fargodeep Mine, Wailing Caverns exterior, Blackrock Mountain, etc.), show its native floor map with a live rotating player arrow."))
   autoCaves:SetPoint("TOPLEFT", mapToggleBtn, "BOTTOMLEFT", -2, -10)
 
-  -- Section 2: Dungeon Maps
-  h = Heading(page, "Dungeon Maps", 20, -124, 664)
-
-  local autoSwitch = Track(Check(page, "Auto-switch to dungeon map inside instances", "autoSwitchDungeon",
-    "When you enter a Classic dungeon, WoW Forever dungeon, or live raid, automatically show its matching floor layout while the map window is open."))
-  autoSwitch:SetPoint("TOPLEFT", h, "BOTTOMLEFT", 0, -12)
-
-  local autoOpen = Track(Check(page, "Auto-open map on entering a dungeon/raid", "autoOpenDungeon",
-    "Opt-in watcher that opens the floating map automatically when you zone into a dungeon or raid. Off by default (0% CPU watcher when unchecked)."))
-  autoOpen:SetPoint("LEFT", autoSwitch, "LEFT", 336, 0)
-
-  local showBosses = Track(Check(page, "Show boss, rare & entrance markers", "dungeonShowBosses",
-    "Display numbered boss pins (red/gold), rare boss pins (silver), and entrance/gate pins (click to jump floors). Alt+Left-click any boss pin to toggle defeated."))
-  showBosses:SetPoint("TOPLEFT", autoSwitch, "BOTTOMLEFT", 0, -6)
-
-  local trackKills = Track(Check(page, "Auto-check defeated bosses", "dungeonTrackBossKills",
-    "Automatically mark bosses defeated via BOSS_KILL, ENCOUNTER_END, and saved instance lockouts."))
-  trackKills:SetPoint("LEFT", showBosses, "LEFT", 336, 0)
-
-  -- Section 3: Gathering Nodes
-  h = Heading(page, "Gathering Nodes", 20, -230, 664)
+  -- Section 2: Gathering Nodes
+  h = Heading(page, "Gathering Nodes", 20, -124, 664)
 
   local showMining = Track(Check(page, "Show Mining", "gatherShowMining",
     "Show saved Mining nodes on the World Map and Cave & Mine maps."))
@@ -390,10 +360,6 @@ local function Build()
   local recordNodes = Track(Check(page, "Auto-record when gathering", "gatherRecordNodes",
     "Automatically saves Mining and Herb nodes (including brand-new WoW Forever nodes) when you gather them. Uses event-only tracking (0% idle CPU)."))
   recordNodes:SetPoint("LEFT", showMining, "LEFT", 336, 0)
-
-  local onlyProfs = Track(Check(page, "Only my professions", "gatherOnlyMyProfessions",
-    "Automatically hide Mining or Herbalism pins if you have not learned that profession."))
-  onlyProfs:SetPoint("TOPLEFT", showMining, "BOTTOMLEFT", 0, -8)
 
   local FILTER_MODES = { "all", "gatherable", "skillup" }
   local FILTER_LABELS = {
@@ -415,7 +381,7 @@ local function Build()
       for _, c in ipairs(frame.controls) do c:Refresh() end
     end
   end)
-  skillFilterBtn:SetPoint("LEFT", onlyProfs, "LEFT", 166, 0)
+  skillFilterBtn:SetPoint("TOPLEFT", showMining, "BOTTOMLEFT", 166, -8)
   function skillFilterBtn:Refresh()
     local cur = (ns.db and ns.db.gatherSkillFilter) or "all"
     self:SetText(FILTER_LABELS[cur] or "Skill: All")
@@ -426,7 +392,7 @@ local function Build()
   -- Clean Min / Max numeric skill range inputs (replaces +/- steppers)
   local rangeBox = CreateFrame("Frame", nil, page)
   rangeBox:SetSize(300, 22)
-  rangeBox:SetPoint("LEFT", onlyProfs, "LEFT", 336, 0)
+  rangeBox:SetPoint("TOPLEFT", showMining, "BOTTOMLEFT", 340, -8)
 
   local minLbl = Text(rangeBox, 12, C.INK)
   minLbl:SetPoint("LEFT", 0, 0)
@@ -491,17 +457,6 @@ local function Build()
   maxInput:SetScript("OnEscapePressed", function(self) RefreshSkillInputs(); self:ClearFocus() end)
   maxInput:SetScript("OnEditFocusLost", CommitSkillRange)
 
-  local rangeResetBtn = Button(rangeBox, "0-350", 52, function()
-    if ns.db then
-      ns.db.gatherMinSkill = 0
-      ns.db.gatherMaxSkill = 350
-    end
-    RefreshSkillInputs()
-    ns:ApplySettings()
-  end)
-  rangeResetBtn:SetPoint("LEFT", maxInput, "RIGHT", 10, 0)
-  AttachTooltip(rangeResetBtn, "Reset skill range to full (0-350).")
-
   function rangeBox:Refresh()
     local isAll = ((ns.db and ns.db.gatherSkillFilter) or "all") == "all"
     rangeBox:SetShown(isAll)
@@ -514,8 +469,14 @@ local function Build()
   end
   Track(rangeBox)
 
+  local nodesBtn = Button(page, "Nodes", 144, function() O:ToggleNodesPanel() end)
+  nodesBtn:SetPoint("TOPLEFT", showMining, "BOTTOMLEFT", 0, -8)
+  AttachTooltip(nodesBtn, "Choose which Mining and Herbalism node types appear on the map.")
+  function nodesBtn:Refresh() end
+  Track(nodesBtn)
+
   local gatherStats = Text(page, 11, C.INK_MUTED)
-  gatherStats:SetPoint("TOPLEFT", onlyProfs, "BOTTOMLEFT", 2, -10)
+  gatherStats:SetPoint("TOPLEFT", nodesBtn, "BOTTOMLEFT", 2, -14)
   gatherStats:SetWidth(664)
   gatherStats:SetWordWrap(false)
   function gatherStats:Refresh()
@@ -534,15 +495,30 @@ local function Build()
   end
   Track(gatherStats)
 
-  -- Compact single-line footer
-  local footRule = Rule(page, C.RULE, 0.35, 1)
-  footRule:SetPoint("TOPLEFT", 20, -352)
-  footRule:SetWidth(664)
+  -- Section 3: Dungeon Maps
+  h = Heading(page, "Dungeon Maps", 20, -262, 664)
 
-  local footText = Text(page, 11, C.INK_MUTED)
-  footText:SetPoint("TOPLEFT", footRule, "BOTTOMLEFT", 0, -10)
-  footText:SetWidth(664)
-  footText:SetText("Drag map to move  |  Right-click to zoom out  |  Drag bottom-right grip to resize  |  Alt+Left-click boss to toggle kill")
+  local autoSwitch = Track(Check(page, "Auto-switch to dungeon map inside instances", "autoSwitchDungeon",
+    "When you enter a Classic dungeon, WoW Forever dungeon, or live raid, automatically show its matching floor layout while the map window is open."))
+  autoSwitch:SetPoint("TOPLEFT", h, "BOTTOMLEFT", 0, -12)
+
+  local autoOpen = Track(Check(page, "Auto-open map on entering a dungeon/raid", "autoOpenDungeon",
+    "Opt-in watcher that opens the floating map automatically when you zone into a dungeon or raid. Off by default (0% CPU watcher when unchecked)."))
+  autoOpen:SetPoint("LEFT", autoSwitch, "LEFT", 336, 0)
+
+  local showBosses = Track(Check(page, "Show boss, rare & entrance markers", "dungeonShowBosses",
+    "Display numbered boss pins (red/gold), rare boss pins (silver), and entrance/gate pins (click to jump floors). Alt+Left-click any boss pin to toggle defeated."))
+  showBosses:SetPoint("TOPLEFT", autoSwitch, "BOTTOMLEFT", 0, -6)
+
+  local trackKills = Track(Check(page, "Auto-check defeated bosses", "dungeonTrackBossKills",
+    "Automatically mark bosses defeated via BOSS_KILL, ENCOUNTER_END, and saved instance lockouts."))
+  trackKills:SetPoint("LEFT", showBosses, "LEFT", 336, 0)
+
+  local packBtn = Button(page, "Download Maps Forever Pack", 300, function() O:ToggleMapPackPopup() end)
+  packBtn:SetPoint("TOPLEFT", showBosses, "BOTTOMLEFT", 0, -8)
+  AttachTooltip(packBtn, "Show the CurseForge link for the Maps Forever Pack.")
+  function packBtn:Refresh() end
+  Track(packBtn)
 
   if ns.WorldMap then
     ns.WorldMap.OnStateChanged = function()
@@ -559,6 +535,187 @@ local function Build()
     for _, c in ipairs(self.controls) do c:Refresh() end
   end)
   frame:Hide()
+end
+
+
+---------------------------------------------------------------------------
+-- Nodes panel: per-node-type visibility, opened by the Nodes button in
+-- Settings. Two columns (Mining / Herbalism) list every catalogued node
+-- type with a checkbox; all types are shown by default, and unchecking one
+-- stores it in MapsForeverDB.gatherHiddenNodes so GatherData hides it.
+---------------------------------------------------------------------------
+local nodesFrame
+local NODE_ROW_H = 22
+local NODE_ROWS = 18
+
+local function NodeTypeShown(name)
+  local h = ns.db and ns.db.gatherHiddenNodes
+  return not (type(h) == "table" and h[name])
+end
+
+local function BuildNodeColumn(parent, title, nodeType, x)
+  local head = Heading(parent, title, x, -16, 252)
+  local scroll = CreateFrame("ScrollFrame", nil, parent, "FauxScrollFrameTemplate")
+  scroll:SetPoint("TOPLEFT", head, "BOTTOMLEFT", 0, -10)
+  scroll:SetSize(227, NODE_ROWS * NODE_ROW_H)
+  local col = { nodeType = nodeType, scroll = scroll, rows = {}, items = {} }
+  for i = 1, NODE_ROWS do
+    local row = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
+    row:SetSize(24, 24)
+    row:SetPoint("TOPLEFT", scroll, "TOPLEFT", 0, -((i - 1) * NODE_ROW_H))
+    row.label = Text(row, 12, C.INK)
+    row.label:SetPoint("LEFT", row, "RIGHT", 2, 0)
+    row:SetScript("OnClick", function(self)
+      if not self.nodeName or not ns.db then return end
+      if type(ns.db.gatherHiddenNodes) ~= "table" then ns.db.gatherHiddenNodes = {} end
+      if self:GetChecked() then
+        ns.db.gatherHiddenNodes[self.nodeName] = nil
+      else
+        ns.db.gatherHiddenNodes[self.nodeName] = true
+      end
+      ns:ApplySettings()
+    end)
+    col.rows[i] = row
+  end
+  function col:Refresh()
+    self.items = {}
+    if ns.GatherData and ns.GatherData.NODES then
+      for _, n in ipairs(ns.GatherData.NODES) do
+        if n.type == self.nodeType then self.items[#self.items + 1] = n end
+      end
+    end
+    FauxScrollFrame_Update(self.scroll, #self.items, NODE_ROWS, NODE_ROW_H)
+    local offset = FauxScrollFrame_GetOffset(self.scroll)
+    for i, row in ipairs(self.rows) do
+      local item = self.items[offset + i]
+      if item then
+        row.nodeName = item.name
+        row.label:SetText(item.name)
+        row:SetChecked(NodeTypeShown(item.name))
+        row:Show()
+      else
+        row.nodeName = nil
+        row:Hide()
+      end
+    end
+  end
+  scroll:SetScript("OnVerticalScroll", function(self, offset)
+    FauxScrollFrame_OnVerticalScroll(self, offset, NODE_ROW_H, function() col:Refresh() end)
+  end)
+  return col
+end
+
+local function BuildNodesPanel()
+  local f = CreateFrame("Frame", "MapsForeverNodes", UIParent, "BackdropTemplate")
+  f:SetSize(600, 560)
+  f:SetPoint("CENTER", 0, 30)
+  f:SetFrameStrata("DIALOG")
+  f:SetToplevel(true)
+  f:SetClampedToScreen(true)
+  f:SetMovable(true)
+  f:EnableMouse(true)
+  f:RegisterForDrag("LeftButton")
+  f:SetScript("OnDragStart", f.StartMoving)
+  f:SetScript("OnDragStop", f.StopMovingOrSizing)
+  tinsert(UISpecialFrames, "MapsForeverNodes")
+  Window(f)
+  local inset = f.inset
+
+  local header = Section(f)
+  header:SetPoint("TOPLEFT", inset.side, -inset.top)
+  header:SetPoint("TOPRIGHT", -inset.side, -inset.top)
+  header:SetHeight(58)
+
+  local logo = header:CreateTexture(nil, "ARTWORK")
+  logo:SetTexture("Interface\\AddOns\\MapsForever\\Media\\minimap")
+  logo:SetSize(44, 44)
+  logo:SetPoint("LEFT", 10, 0)
+
+  local title = Text(header, 22, C.LIGHT_TITLE, true)
+  title:SetPoint("TOPLEFT", logo, "TOPRIGHT", 10, -4)
+  title:SetText("NODES")
+
+  local sub = Text(header, 11, C.LIGHT_TEXT)
+  sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 1, -3)
+  sub:SetText("Uncheck a node type to hide it on the map. Everything is shown by default.")
+
+  local page = Page(f)
+  page:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 0, -6)
+  page:SetPoint("BOTTOMRIGHT", -inset.side, inset.bottom)
+
+  local miningCol = BuildNodeColumn(page, "Mining", "mining", 20)
+  local herbCol = BuildNodeColumn(page, "Herbalism", "herb", 316)
+  f:SetScript("OnShow", function()
+    miningCol:Refresh()
+    herbCol:Refresh()
+  end)
+  f:Hide()
+  return f
+end
+
+function O:ToggleNodesPanel()
+  if not nodesFrame then nodesFrame = BuildNodesPanel() end
+  if nodesFrame:IsShown() then nodesFrame:Hide() else nodesFrame:Show() end
+end
+
+---------------------------------------------------------------------------
+-- Map pack popup: addons cannot download or open a browser, so the button
+-- shows the pack's download page in a copy box for the player to paste.
+---------------------------------------------------------------------------
+local MAP_PACK_URL = "https://www.curseforge.com/wow/addons/maps-forever-pack"
+local packFrame
+
+local function BuildMapPackPopup()
+  local f = CreateFrame("Frame", "MapsForeverMapPack", UIParent, "BackdropTemplate")
+  f:SetSize(520, 216)
+  f:SetPoint("CENTER", 0, 60)
+  f:SetFrameStrata("DIALOG")
+  f:SetToplevel(true)
+  f:SetClampedToScreen(true)
+  f:SetMovable(true)
+  f:EnableMouse(true)
+  f:RegisterForDrag("LeftButton")
+  f:SetScript("OnDragStart", f.StartMoving)
+  f:SetScript("OnDragStop", f.StopMovingOrSizing)
+  tinsert(UISpecialFrames, "MapsForeverMapPack")
+  Window(f)
+  local inset = f.inset
+
+  local page = Page(f)
+  page:SetPoint("TOPLEFT", inset.side, -inset.top)
+  page:SetPoint("BOTTOMRIGHT", -inset.side, inset.bottom)
+
+  local head = Heading(page, "Maps Forever Pack", 20, -16, 300)
+  local info = Text(page, 12, C.INK)
+  info:SetPoint("TOPLEFT", head, "BOTTOMLEFT", 0, -12)
+  info:SetWidth(460)
+  info:SetHeight(48)
+  info:SetText("The 9 Forever dungeons live in the separate Maps Forever Pack add-on — they only appear when the pack is installed. Get it on CurseForge and install it alongside Maps Forever.")
+
+  local box = CreateFrame("EditBox", nil, page, "InputBoxTemplate")
+  box:SetSize(460, 24)
+  box:SetPoint("TOPLEFT", info, "BOTTOMLEFT", 0, -12)
+  box:SetAutoFocus(false)
+  box:SetText(MAP_PACK_URL)
+  box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+  box:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+
+  local hint = Text(page, 11, C.INK_MUTED)
+  hint:SetPoint("TOPLEFT", box, "BOTTOMLEFT", 0, -8)
+  hint:SetText("Click the link and press Ctrl+C to copy it, then paste it into your browser.")
+
+  f:SetScript("OnShow", function()
+    box:SetText(MAP_PACK_URL)
+    box:SetFocus()
+    box:HighlightText()
+  end)
+  f:Hide()
+  return f
+end
+
+function O:ToggleMapPackPopup()
+  if not packFrame then packFrame = BuildMapPackPopup() end
+  if packFrame:IsShown() then packFrame:Hide() else packFrame:Show() end
 end
 
 function O:Show()

@@ -26,17 +26,17 @@ ns.DEFAULTS = {
   minimapButton = true,        -- Maps Forever button on the minimap
   minimapAngle = 200,          -- distinct angle around the minimap (Arsenal 225, Spot 250, Aggro 275)
   worldMapOpen = false,        -- standalone floating map open state (WorldMap.lua)
-  worldMapWidth = 480,         -- map width in px (260-960)
+  worldMapWidth = 440,         -- map width in px (260-440)
   worldMapAlpha = 1.0,         -- map opacity (0.10-1.00)
   autoSwitchCaves = true,      -- auto-switch to Blizzard cave/mine micro-dungeon maps indoors in open world
   autoSwitchDungeon = true,    -- switch to matching dungeon map upon entering a dungeon or raid
   autoOpenDungeon = false,     -- opt-in auto-open floating map on entering a dungeon/raid (0% CPU when off)
   dungeonShowBosses = true,    -- show numbered boss, rare boss, and entrance markers on dungeon maps
   dungeonTrackBossKills = true, -- auto-check defeated bosses on BOSS_KILL / ENCOUNTER_END / saved lockouts
+  dungeonPinsUnlocked = false, -- unlock dungeon boss/rare/entrance pins so they can be dragged to new positions
   gatherShowMining = true,      -- show saved Mining nodes on world & cave maps
   gatherShowHerbs = true,       -- show saved Herbalism nodes on world & cave maps
   gatherRecordNodes = true,     -- auto-record nodes when mining or gathering herbs (event-only)
-  gatherOnlyMyProfessions = false, -- hide node types for unlearned professions
   gatherSkillFilter = "all",    -- "all" | "gatherable" (hide red) | "skillup" (hide red & grey)
   gatherMinSkill = 0,           -- minimum node skill level shown (0-350)
   gatherMaxSkill = 350,         -- maximum node skill level shown (0-350)
@@ -111,15 +111,6 @@ local function RegisterSettings()
     if ns.WorldMap then ns.WorldMap:Toggle() end
   end)
 
-  local dungeonBtn = CreateFrame("Button", nil, canvas, "UIPanelButtonTemplate")
-  dungeonBtn:SetSize(140, 24)
-  dungeonBtn:SetPoint("LEFT", mapBtn, "RIGHT", 8, 0)
-  dungeonBtn:SetText("Browse Dungeons")
-  dungeonBtn:SetScript("OnClick", function()
-    if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
-    if ns.WorldMap then ns.WorldMap:OpenDungeonPicker() end
-  end)
-
   local ok, cat = pcall(Settings.RegisterCanvasLayoutCategory, canvas, "Maps Forever")
   if ok and cat then pcall(Settings.RegisterAddOnCategory, cat) end
 end
@@ -138,7 +129,8 @@ frame:SetScript("OnEvent", function(_, event, arg)
       for k, v in pairs(ns.DEFAULTS) do
         if ns.db[k] == nil then ns.db[k] = v end
       end
-      ns.db.pinOverrides = nil
+      if type(ns.db.pinOverrides) ~= "table" then ns.db.pinOverrides = {} end
+      if type(ns.db.gatherHiddenNodes) ~= "table" then ns.db.gatherHiddenNodes = {} end
     end
   elseif event == "PLAYER_LOGIN" then
     pcall(RegisterSettings)

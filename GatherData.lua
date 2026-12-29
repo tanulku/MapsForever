@@ -311,6 +311,14 @@ function GD:NodeDifficulty(meta, playerSkill)
   end
 end
 
+local function IsNodeHidden(cfg, name)
+  local h = cfg and cfg.gatherHiddenNodes
+  if type(h) ~= "table" or type(name) ~= "string" then return false end
+  if h[name] then return true end
+  local n = Normalize(name)
+  return n ~= name and h[n] == true
+end
+
 function GD:ShouldShowNode(entry, db, skills)
   if not entry then return false end
   local cfg = db or {}
@@ -322,12 +330,10 @@ function GD:ShouldShowNode(entry, db, skills)
   else
     return false
   end
+  if IsNodeHidden(cfg, entry.name) then return false end
 
   local sk = skills or {}
   local pSkill = sk[t]
-  if cfg.gatherOnlyMyProfessions and pSkill == nil then
-    return false
-  end
 
   local meta = self:LookupNode(entry.name, t, entry.req)
   local filt = cfg.gatherSkillFilter or "all"
@@ -421,7 +427,7 @@ function GD:GetNodesForRender(mapKey, db, skills)
   for _, t in ipairs(NODE_TYPES) do
     local typeEnabled = (t == "mining") and (cfg.gatherShowMining ~= false) or (cfg.gatherShowHerbs ~= false)
     local pSkill = sk[t]
-    if typeEnabled and not (cfg.gatherOnlyMyProfessions and pSkill == nil) then
+    if typeEnabled then
       local sub = idx[t]
       -- Compute tight effective skill bracket for this profession.
       local effMin = (filt == "all") and userMin or 0
@@ -451,6 +457,9 @@ function GD:GetNodesForRender(mapKey, db, skills)
                 if filt == "gatherable" and tier == "red" then
                   pass = false
                 elseif filt == "skillup" and (tier == "red" or tier == "grey") then
+                  pass = false
+                end
+                if pass and IsNodeHidden(cfg, rec.entry.name) then
                   pass = false
                 end
                 if pass then
