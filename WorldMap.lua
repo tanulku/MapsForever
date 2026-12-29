@@ -1128,11 +1128,22 @@ local function RenderEntranceList(entries, cw, ch, iconSize)
   return used
 end
 
+local entranceCache = {}
+local entranceCachePackVer = -1
+
 function F.RenderDungeonEntrances(mapID, cw, ch)
   HideDungeonEntrances()
   if not (mapCanvas and mapID and cw > 0 and ch > 0) then return 0 end
 
-  local entries = {}
+  local pv = (ns.DungeonData and ns.DungeonData.packVersion) or 0
+  if pv ~= entranceCachePackVer then
+    wipe(entranceCache)
+    entranceCachePackVer = pv
+  end
+
+  local entries = entranceCache[mapID]
+  if entries == nil then
+    entries = {}
 
   -- 1. Prefer dynamic C_EncounterJournal entrances when available.
   if C_EncounterJournal and C_EncounterJournal.GetDungeonEntrancesForMap then
@@ -1200,6 +1211,9 @@ function F.RenderDungeonEntrances(mapID, cw, ch)
         end
       end
     end
+  end
+
+    entranceCache[mapID] = entries
   end
 
   if #entries == 0 then return 0 end
@@ -2338,7 +2352,7 @@ UpdateCavePositions = function(skipAutoCheck)
         SetCaveSmoothActive(false)
         ShowPlayerMap()
         return
-      elseif cave ~= activeCave then
+      elseif cave ~= activeCave or (cFloor and cFloor ~= activeCaveFloor) then
         activeCave = cave
         activeCaveFloor = cFloor or 1
         RenderActiveCave()
@@ -3188,7 +3202,11 @@ function F.EnsureGatherRecorder()
   pcall(gatherRecFrame.RegisterEvent, gatherRecFrame, "SKILL_LINES_CHANGED")
   pcall(gatherRecFrame.RegisterEvent, gatherRecFrame, "TRADE_SKILL_UPDATE")
   if not (ns.db and ns.db.gatherRecordNodes == false) then
-    pcall(gatherRecFrame.RegisterEvent, gatherRecFrame, "UNIT_SPELLCAST_SENT")
+    if gatherRecFrame.RegisterUnitEvent then
+      pcall(gatherRecFrame.RegisterUnitEvent, gatherRecFrame, "UNIT_SPELLCAST_SENT", "player")
+    else
+      pcall(gatherRecFrame.RegisterEvent, gatherRecFrame, "UNIT_SPELLCAST_SENT")
+    end
     pcall(gatherRecFrame.RegisterEvent, gatherRecFrame, "UI_ERROR_MESSAGE")
   end
 end
@@ -3484,6 +3502,17 @@ function F.OnMapHide()
   NotifyUI()
 end
 
+local function PlayerInsideCaveFloor(cave, floorIdx)
+  local fl = cave and cave.floors and cave.floors[floorIdx]
+  if not (fl and UnitPosition and fl.minX and fl.maxX and fl.minY and fl.maxY) then return false end
+  local okP, pX, pY, _, pMap = pcall(UnitPosition, "player")
+  pX = okP and CleanNum(pX) or nil
+  pY = okP and CleanNum(pY) or nil
+  pMap = okP and CleanNum(pMap) or nil
+  return pX and pY and pMap == cave.worldMap
+    and pX >= fl.minX and pX <= fl.maxX and pY >= fl.minY and pY <= fl.maxY
+end
+
 function F.SyncFollowPlayerMap(forceLive)
   if (viewMode ~= "world" and viewMode ~= "cave") or not followPlayer then return end
   local cave, cFloor, hasArt = CurrentPlayerCave()
@@ -3491,6 +3520,9 @@ function F.SyncFollowPlayerMap(forceLive)
     if viewMode ~= "cave" or activeCave ~= cave then
       activeCave = cave
       activeCaveFloor = cFloor or 1
+      RenderActiveCave()
+    elseif cFloor and cFloor ~= activeCaveFloor and not PlayerInsideCaveFloor(activeCave, activeCaveFloor) then
+      activeCaveFloor = cFloor
       RenderActiveCave()
     else
       UpdateCavePositions(true)

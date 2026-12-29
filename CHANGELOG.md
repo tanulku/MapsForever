@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4 - Dedup Coords, Multi-Floor Caves & CI (2026-12-29)
+
+### Fixed
+- **Gather Data & Multi-Floor Caves (`GatherData.lua`, `WorldMap.lua`):** Read live `EntryX`/`EntryY` coordinates in `PushRenderItem` so deduplicated nodes move immediately without invalidating the skill index, and fixed multi-floor cave auto-switching when walking outside the active floor's bounds (preserving manual floor clicks inside overlapping bounds).
+
+### Optimized & Tooling
+- **Map & Dungeon Indexing (`WorldMap.lua`, `CaveData.lua`, `DungeonData.lua`, `DungeonRenderer.lua`):** Cached `RenderDungeonEntrances` per `mapID` (versioned by `DungeonData.packVersion`), unit-filtered `UNIT_SPELLCAST_SENT` to `"player"`, and lazy-indexed `CaveData.lua`/`DungeonData.lua` with precomputed `boss.nameLow` and `ent.isPortal`.
+- Added `.luacheckrc`, pure-Lua `tests/run.lua`, `.github/workflows/ci.yml`, and updated `.pkgmeta` ignores.
+
 ## 1.0.3 - GatherData Crash Fix & Map Performance (2026-12-29)
 
 ### Fixed
