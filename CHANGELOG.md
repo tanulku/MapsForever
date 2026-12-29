@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3 - GatherData Crash Fix & Map Performance (2026-12-29)
+
+### Fixed
+- **Gather Data Skill-Band Index (`GatherData.lua`):** Restored the missing `BAND_SIZE`, `NODE_TYPES`, `skillIndexByMap`, `InvalidateMapIndex`, and `BuildMapSkillIndex` block to fix `attempt to index global 'skillIndexByMap' (a nil value)` in `GetNodesForRender`.
+
+### Optimized
+- **Compact Node Storage & Indexing (`GatherData.lua`, `WorldMap.lua`):** Migrated SavedVariables node entries transparently in place to compact arrays `{rx, ry, typeCode, nameOrCatIdx, req?}` with a `500`-node/map cap, O(1) normalized-name deduplication (`nameIndexByMap`), and incremental band-index inserts.
+- **Map & Dungeon Hot Paths (`WorldMap.lua`, `DungeonData.lua`):** Replaced the cave smooth `OnUpdate` with a `0.1 s` `C_Timer` ticker, added a cave floor bounding-box fast path before full cave scans, stopped the position ticker in dungeon view (preserving hover header fade via `OnEnter`/`OnLeave`), change-guarded fallback player/group pins, and precomputed `d.levelNum` for dungeon sorting.
+
 ## 1.0.2 - Cleanup, Minimap Ring & Hygiene (2026-12-29)
 
 ### Changed & Cleaned Up
