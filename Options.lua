@@ -690,7 +690,7 @@ local function BuildMapPackPopup()
   info:SetPoint("TOPLEFT", head, "BOTTOMLEFT", 0, -12)
   info:SetWidth(460)
   info:SetHeight(48)
-  info:SetText("The 9 Forever dungeons live in the separate Maps Forever Pack add-on — they only appear when the pack is installed. Get it on CurseForge and install it alongside Maps Forever.")
+  info:SetText("9 additional custom-map dungeons (8 Forever dungeons and Zul'Farrak) live in the separate Maps Forever Pack add-on — they only appear when the pack is installed. Get it on CurseForge and install it alongside Maps Forever.")
 
   local box = CreateFrame("EditBox", nil, page, "InputBoxTemplate")
   box:SetSize(460, 24)

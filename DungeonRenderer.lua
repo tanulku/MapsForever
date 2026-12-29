@@ -14,7 +14,7 @@ local DOT_TEX = "Interface\\AddOns\\MapsForever\\Media\\dot.tga"
 local GLOW_TEX = "Interface\\AddOns\\MapsForever\\Media\\glow.tga"
 local READY_ICON = "Interface\\RaidFrame\\ReadyCheck-Ready"
 
-local bgTex, parchShades, wdtMask, artTex, overlayBar, floorBar, floorPrev, floorNext, floorText
+local bgTex, wdtMask, artTex, overlayBar, floorBar, floorPrev, floorNext, floorText
 local hasFloorBar = false
 local issecret = ns.IsSecret or issecretvalue or function() return false end
 
@@ -115,43 +115,6 @@ local function EnsureStatic(mapCanvas, mapMask)
     bgTex:Hide()
   end
 
-  if not parchShades then
-    parchShades = {}
-    local defs = {
-      { "TOP",    28, true,  false, 0.48 },
-      { "BOTTOM", 28, true,  true,  0.48 },
-      { "LEFT",   32, false, true,  0.48 },
-      { "RIGHT",  32, false, false, 0.48 },
-    }
-    for i, d in ipairs(defs) do
-      local point, size, vertical, flip, alpha = d[1], d[2], d[3], d[4], d[5]
-      local t = mapCanvas:CreateTexture(nil, "BACKGROUND", nil, 1)
-      t:SetTexture(WHITE)
-      if vertical then
-        t:SetPoint(point .. "LEFT", mapCanvas, point .. "LEFT")
-        t:SetPoint(point .. "RIGHT", mapCanvas, point .. "RIGHT")
-        t:SetHeight(size)
-      else
-        t:SetPoint("TOP" .. point, mapCanvas, "TOP" .. point)
-        t:SetPoint("BOTTOM" .. point, mapCanvas, "BOTTOM" .. point)
-        t:SetWidth(size)
-      end
-      local okG = false
-      if CreateColor then
-        local dark = CreateColor(0.35, 0.23, 0.09, alpha)
-        local clear = CreateColor(0.35, 0.23, 0.09, 0)
-        okG = pcall(t.SetGradient, t, vertical and "VERTICAL" or "HORIZONTAL",
-          flip and dark or clear, flip and clear or dark)
-      end
-      if not okG then
-        t:SetColorTexture(0.35, 0.23, 0.09, 0.16)
-      end
-      ApplyMask(t, mapMask)
-      t:Hide()
-      parchShades[i] = t
-    end
-  end
-
   if not artTex then
     artTex = mapCanvas:CreateTexture(nil, "ARTWORK", nil, 0)
     artTex:SetAllPoints(mapCanvas)
@@ -237,9 +200,6 @@ function DR:HideAll()
   HidePools()
   hasFloorBar = false
   if bgTex then bgTex:Hide() end
-  if parchShades then
-    for _, t in ipairs(parchShades) do t:Hide() end
-  end
   if artTex then artTex:Hide() end
   if overlayBar then overlayBar:Hide() end
 end
@@ -846,15 +806,8 @@ function DR:Render(mapCanvas, mapMask, dungeon, floorIndex, state, cbs)
   local showBosses = ns.db and ns.db.dungeonShowBosses ~= false
   local bossKills = state and state.bossKills or {}
 
-  -- No parchment backdrop (removed 2026-12-28 at Koray's order): all 67 floors
-  -- have full-canvas art, so a backdrop underneath is never visible.
+  -- Solid base backdrop under full-canvas dungeon maps
   bgTex:Show()
-  if parchShades then
-    local useShades = false
-    for _, t in ipairs(parchShades) do
-      if useShades then t:Show() else t:Hide() end
-    end
-  end
 
   -- Native Blizzard WDT minimap tiles (0 KB), 12-tile dungeon art (0 KB), custom texture, or blueprint schematic
   local hasArt = false
