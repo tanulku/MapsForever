@@ -24,7 +24,7 @@ end
 
 ns.DEFAULTS = {
   minimapButton = true,        -- Maps Forever button on the minimap
-  minimapAngle = 200,          -- distinct angle around the minimap (Arsenal 225, Spot 250, Aggro 275)
+  minimapAngle = 175,          -- distinct angle around the minimap (RF 150, Maps 175, Nemesis 200, Arsenal 225, Spot 250, Aggro 275)
   worldMapOpen = false,        -- standalone floating map open state (WorldMap.lua)
   worldMapWidth = 440,         -- map width in px (260-440)
   worldMapAlpha = 1.0,         -- map opacity (0.10-1.00)
@@ -33,7 +33,6 @@ ns.DEFAULTS = {
   autoOpenDungeon = false,     -- opt-in auto-open floating map on entering a dungeon/raid (0% CPU when off)
   dungeonShowBosses = true,    -- show numbered boss, rare boss, and entrance markers on dungeon maps
   dungeonTrackBossKills = true, -- auto-check defeated bosses on BOSS_KILL / ENCOUNTER_END / saved lockouts
-  dungeonPinsUnlocked = false, -- unlock dungeon boss/rare/entrance pins so they can be dragged to new positions
   gatherShowMining = true,      -- show saved Mining nodes on world & cave maps
   gatherShowHerbs = true,       -- show saved Herbalism nodes on world & cave maps
   gatherRecordNodes = true,     -- auto-record nodes when mining or gathering herbs (event-only)
@@ -93,7 +92,7 @@ local function RegisterSettings()
   title:SetText("Maps Forever")
   local desc = canvas:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
   desc:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
-  desc:SetText("Standalone floating World Map and floor-by-floor Dungeon Maps with boss locations, rare spawns, and entrance markers.")
+  desc:SetText("Standalone floating World, Cave & Mine, and Dungeon Maps with boss & rare markers and Mining/Herbalism node tracking.")
 
   local open = CreateFrame("Button", nil, canvas, "UIPanelButtonTemplate")
   open:SetSize(210, 24)
@@ -131,7 +130,6 @@ frame:SetScript("OnEvent", function(_, event, arg)
       for k, v in pairs(ns.DEFAULTS) do
         if ns.db[k] == nil then ns.db[k] = v end
       end
-      if type(ns.db.pinOverrides) ~= "table" then ns.db.pinOverrides = {} end
       if type(ns.db.gatherHiddenNodes) ~= "table" then ns.db.gatherHiddenNodes = {} end
     end
   elseif event == "PLAYER_LOGIN" then
@@ -181,7 +179,7 @@ SlashCmdList.MAPSFOREVER = function(msg)
   elseif msg == "cleargather zone" then
     if ns.WorldMap and ns.WorldMap.ClearGatherNodes then ns.WorldMap:ClearGatherNodes(true) end
   else
-    Print("standalone floating World Map and floor-by-floor Dungeon Maps.")
+    Print("standalone floating World, Cave & Mine, and Dungeon Maps with gathering nodes.")
     print("  /maps (or /mf) - toggle map   /maps dungeons - browse dungeon maps   /maps settings - options   /maps gather - node stats   /maps addnode <mining|herb> <name> [req]   /maps reset - reset window   /maps resetkills - clear boss kills")
   end
 end

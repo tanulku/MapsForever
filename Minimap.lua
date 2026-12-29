@@ -12,7 +12,7 @@ local button
 
 local function UpdatePosition()
   if not (button and Minimap) then return end
-  local angle = math.rad((ns.db and ns.db.minimapAngle) or 200)
+  local angle = math.rad((ns.db and ns.db.minimapAngle) or 175)
   local w = (Minimap.GetWidth and Minimap:GetWidth()) or 140
   local radius = (w / 2) + 6
   button:ClearAllPoints()
