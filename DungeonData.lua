@@ -1766,8 +1766,15 @@ function DD:RegisterExternalDungeons(dungeons, entrances)
   end
 end
 
--- Called by maps-forever-pack's Data.lua. The pack lists MapsForever as an
--- optional dependency, so this file has already run when the pack loads.
-MapsForever_RegisterPackDungeons = function(dungeons, entrances)
+-- Chain safely onto MapsForever_RegisterPackDungeons so maps-forever-pack
+-- registers its 9 custom dungeons without clobbering any other Forever addon
+-- regardless of load order.
+local prevReg = _G.MapsForever_RegisterPackDungeons
+_G.MapsForever_RegisterPackDungeons = function(dungeons, entrances)
+  _G.MapsForeverPackPayload = { dungeons = dungeons, entrances = entrances }
+  if prevReg then pcall(prevReg, dungeons, entrances) end
   DD:RegisterExternalDungeons(dungeons, entrances)
+end
+if type(_G.MapsForeverPackPayload) == "table" then
+  DD:RegisterExternalDungeons(_G.MapsForeverPackPayload.dungeons, _G.MapsForeverPackPayload.entrances)
 end

@@ -67,7 +67,7 @@ local function Build()
   bg:SetVertexColor(0.08, 0.06, 0.06, 1)
 
   local icon = button:CreateTexture(nil, "ARTWORK")
-  icon:SetTexture(ICON)
+  icon:SetTexture(ICON, "CLAMP", "CLAMP", "TRILINEAR")
   icon:SetSize(22, 22)
   icon:SetPoint("CENTER", 0, 1)
 

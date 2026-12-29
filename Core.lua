@@ -57,12 +57,14 @@ end
 local function CheckCoexistence()
   local overlaps = {}
   if IsAddonLoadedByName("ArsenalForever", _G.ArsenalForever) then
-    if type(_G.ArsenalForeverDB) == "table" and _G.ArsenalForeverDB.worldMapOpen == true then
+    if not (_G.ArsenalForever and _G.ArsenalForever.mapPaused)
+      and type(_G.ArsenalForeverDB) == "table" and _G.ArsenalForeverDB.worldMapOpen == true then
       overlaps[#overlaps + 1] = "Arsenal Forever"
     end
   end
   if IsAddonLoadedByName("SpotForever", _G.SpotForever) then
-    if type(_G.SpotForeverDB) == "table" and _G.SpotForeverDB.worldMapOpen == true then
+    if not (_G.SpotForever and _G.SpotForever.mapPaused)
+      and type(_G.SpotForeverDB) == "table" and _G.SpotForeverDB.worldMapOpen == true then
       overlaps[#overlaps + 1] = "Spot Forever"
     end
   end
@@ -98,7 +100,7 @@ local function RegisterSettings()
   open:SetPoint("TOPLEFT", desc, "BOTTOMLEFT", 0, -16)
   open:SetText("Open Maps Forever settings")
   open:SetScript("OnClick", function()
-    if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
+    if SettingsPanel and SettingsPanel:IsShown() and not InCombatLockdown() then HideUIPanel(SettingsPanel) end
     if ns.Options then ns.Options:Show() end
   end)
 
@@ -107,7 +109,7 @@ local function RegisterSettings()
   mapBtn:SetPoint("LEFT", open, "RIGHT", 8, 0)
   mapBtn:SetText("Toggle Map")
   mapBtn:SetScript("OnClick", function()
-    if SettingsPanel and SettingsPanel:IsShown() then HideUIPanel(SettingsPanel) end
+    if SettingsPanel and SettingsPanel:IsShown() and not InCombatLockdown() then HideUIPanel(SettingsPanel) end
     if ns.WorldMap then ns.WorldMap:Toggle() end
   end)
 
@@ -136,6 +138,8 @@ frame:SetScript("OnEvent", function(_, event, arg)
     pcall(RegisterSettings)
     ns:ApplySettings()
     CheckCoexistence()
+    frame:UnregisterEvent("ADDON_LOADED")
+    frame:UnregisterEvent("PLAYER_LOGIN")
   end
 end)
 

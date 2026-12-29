@@ -229,8 +229,9 @@ local function Build()
   frame = CreateFrame("Frame", "MapsForeverOptions", UIParent, "BackdropTemplate")
   frame:SetSize(720, 528)
   frame:SetPoint("CENTER", 0, 30)
-  -- One strata above the map window (MEDIUM) so the map stays behind this panel.
-  frame:SetFrameStrata("HIGH")
+  -- Same strata as MapsForeverMapWindow (MEDIUM) with SetToplevel(true) so
+  -- whichever window is opened or clicked last rises cleanly to the front.
+  frame:SetFrameStrata("MEDIUM")
   frame:SetToplevel(true)
   frame:SetClampedToScreen(true)
   frame:SetMovable(true)
@@ -249,7 +250,7 @@ local function Build()
   header:SetHeight(58)
 
   local logo = header:CreateTexture(nil, "ARTWORK")
-  logo:SetTexture("Interface\\AddOns\\MapsForever\\Media\\minimap")
+  logo:SetTexture("Interface\\AddOns\\MapsForever\\Media\\minimap", "CLAMP", "CLAMP", "TRILINEAR")
   logo:SetSize(44, 44)
   logo:SetPoint("LEFT", 10, 0)
 
@@ -565,6 +566,13 @@ local function BuildNodeColumn(parent, title, nodeType, x)
     row:SetPoint("TOPLEFT", scroll, "TOPLEFT", 0, -((i - 1) * NODE_ROW_H))
     row.label = Text(row, 12, C.INK)
     row.label:SetPoint("LEFT", row, "RIGHT", 2, 0)
+    row.label:SetWidth(194)
+    row.label:SetWordWrap(false)
+    row:EnableMouseWheel(true)
+    row:SetScript("OnMouseWheel", function(_, delta)
+      local handler = scroll:GetScript("OnMouseWheel")
+      if handler then handler(scroll, delta) end
+    end)
     row:SetScript("OnClick", function(self)
       if not self.nodeName or not ns.db then return end
       if type(ns.db.gatherHiddenNodes) ~= "table" then ns.db.gatherHiddenNodes = {} end
@@ -577,13 +585,18 @@ local function BuildNodeColumn(parent, title, nodeType, x)
     end)
     col.rows[i] = row
   end
-  function col:Refresh()
-    self.items = {}
-    if ns.GatherData and ns.GatherData.NODES then
-      for _, n in ipairs(ns.GatherData.NODES) do
-        if n.type == self.nodeType then self.items[#self.items + 1] = n end
-      end
+  local function PopulateItems()
+    local nodes = ns.GatherData and ns.GatherData.NODES
+    if not nodes then return end
+    if col.itemsCount == #nodes and #col.items > 0 then return end
+    wipe(col.items)
+    for _, n in ipairs(nodes) do
+      if n.type == col.nodeType then col.items[#col.items + 1] = n end
     end
+    col.itemsCount = #nodes
+  end
+  function col:Refresh()
+    PopulateItems()
     FauxScrollFrame_Update(self.scroll, #self.items, NODE_ROWS, NODE_ROW_H)
     local offset = FauxScrollFrame_GetOffset(self.scroll)
     for i, row in ipairs(self.rows) do
@@ -627,7 +640,7 @@ local function BuildNodesPanel()
   header:SetHeight(58)
 
   local logo = header:CreateTexture(nil, "ARTWORK")
-  logo:SetTexture("Interface\\AddOns\\MapsForever\\Media\\minimap")
+  logo:SetTexture("Interface\\AddOns\\MapsForever\\Media\\minimap", "CLAMP", "CLAMP", "TRILINEAR")
   logo:SetSize(44, 44)
   logo:SetPoint("LEFT", 10, 0)
 
@@ -697,7 +710,7 @@ local function BuildMapPackPopup()
   box:SetPoint("TOPLEFT", info, "BOTTOMLEFT", 0, -12)
   box:SetAutoFocus(false)
   box:SetText(MAP_PACK_URL)
-  box:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+  box:SetScript("OnEscapePressed", function(self) self:ClearFocus(); f:Hide() end)
   box:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
 
   local hint = Text(page, 11, C.INK_MUTED)
@@ -719,8 +732,10 @@ function O:ToggleMapPackPopup()
 end
 
 function O:Show()
+  if not ns.db then return end
   if not frame then Build() end
   frame:Show()
+  if frame.Raise then frame:Raise() end
 end
 
 function O:Hide()

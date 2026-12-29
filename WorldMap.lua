@@ -45,10 +45,15 @@ local function SafeStrCall(fn)
   return ok and CleanStr(v) or nil
 end
 
+local atlasExistsCache = {}
 local function AtlasExists(name)
   if not (name and C_Texture and C_Texture.GetAtlasInfo) then return false end
+  local cached = atlasExistsCache[name]
+  if cached ~= nil then return cached end
   local ok, info = pcall(C_Texture.GetAtlasInfo, name)
-  return ok and not issecret(info) and info ~= nil
+  local exists = ok and not issecret(info) and info ~= nil
+  atlasExistsCache[name] = exists
+  return exists
 end
 
 function F.InBattleground()
@@ -555,6 +560,9 @@ function F.CheckTargetForRunReset(found, instType, unit)
   if tName and ns.DungeonData then
     local _, boss = ns.DungeonData:FindBoss(found, tName, true)
     if boss and boss.name then
+      if not activeDungeon or activeDungeon.id ~= found.id then
+        LoadBossKillsForDungeon(found)
+      end
       local key = boss.name:lower()
       if instanceBossKills[key] then
         if F.allowEntryReset == true and not F.killedInThisVisit then
@@ -3034,15 +3042,15 @@ function F.EnsureGatherRecorder()
         if ns.db and ns.db.gatherRecordNodes == false then return end
         local unit = CleanStr(arg1)
         if unit ~= "player" then return end
+        local spellID = CleanNum(arg4)
+        local nodeType = spellID and ns.GatherData:ClassifyGatherSpell(spellID) or nil
+        if not nodeType then return end
         if IsInInstance then
           local okI, _, instType = pcall(IsInInstance)
           if okI and not issecret(instType) and (instType == "party" or instType == "raid" or instType == "pvp" or instType == "arena") then
             return
           end
         end
-        local spellID = CleanNum(arg4)
-        local nodeType = spellID and ns.GatherData:ClassifyGatherSpell(spellID) or nil
-        if not nodeType then return end
 
         local nodeName = CleanStr(arg2)
         if not nodeName and GameTooltipTextLeft1 and GameTooltipTextLeft1.GetText then
@@ -3289,12 +3297,13 @@ function F.BuildMapShadow(parent)
   center:SetPoint("BOTTOMRIGHT", br, "TOPLEFT")
 end
 
-function F.GripResizeOnUpdate(self)
+function F.GripResizeOnUpdate(self, elapsed)
   if not dragResize then
     self:SetScript("OnUpdate", nil)
     return
   end
   if not GetCursorPosition then return end
+  dragResize.acc = (dragResize.acc or 0) + (elapsed or 0)
   local okC, cx = pcall(GetCursorPosition)
   cx = okC and CleanNum(cx) or nil
   local okS, uiScale = true, 1
@@ -3310,16 +3319,19 @@ function F.GripResizeOnUpdate(self)
     LayoutWindowSize()
     win:ClearAllPoints()
     win:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", dragResize.left, dragResize.top)
-    if viewMode == "dungeon" and activeDungeon then
-      RenderActiveDungeon()
-    elseif viewMode == "cave" and activeCave then
-      RenderActiveCave()
-    elseif viewingMapID then
-      RenderTiles(viewingMapID)
-      SyncUnitPositionFrame(viewingMapID)
+    if dragResize.acc >= 0.08 or math.abs(newW - (dragResize.lastRenderW or 0)) >= 12 then
+      dragResize.acc = 0
+      dragResize.lastRenderW = newW
+      if viewMode == "dungeon" and activeDungeon then
+        RenderActiveDungeon()
+      elseif viewMode == "cave" and activeCave then
+        RenderActiveCave()
+      elseif viewingMapID then
+        RenderTiles(viewingMapID)
+        SyncUnitPositionFrame(viewingMapID)
+      end
+      UpdatePositions()
     end
-    UpdatePositions()
-    NotifyUI()
   end
 end
 
@@ -3327,7 +3339,7 @@ function F.OnGripMouseDown(self, btn)
   if btn ~= "LeftButton" then return end
   local l, t = win:GetLeft(), win:GetTop()
   if not (l and t) then return end
-  dragResize = { left = l, top = t }
+  dragResize = { left = l, top = t, acc = 0, lastRenderW = TargetWidth() }
   self.tex:SetTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Down")
   self:SetScript("OnUpdate", F.GripResizeOnUpdate)
 end
@@ -3346,6 +3358,15 @@ function F.OnGripMouseUp(self, btn)
   if dragResize then
     SavePos()
     dragResize = nil
+    if viewMode == "dungeon" and activeDungeon then
+      RenderActiveDungeon()
+    elseif viewMode == "cave" and activeCave then
+      RenderActiveCave()
+    elseif viewingMapID then
+      RenderTiles(viewingMapID)
+      SyncUnitPositionFrame(viewingMapID)
+    end
+    UpdatePositions()
   end
   self.tex:SetTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
   NotifyUI()
@@ -3637,6 +3658,11 @@ function WM:SetOpen(open)
     w:SetAlpha(TargetAlpha())
     w:Show()
     if w.Raise then w:Raise() end
+    if C_Timer and C_Timer.After then
+      C_Timer.After(0, function()
+        if w and w:IsShown() and w.Raise then w:Raise() end
+      end)
+    end
   elseif win then
     win:Hide()
   end
@@ -3838,6 +3864,7 @@ function WM:ClearGatherNodes(zoneOnly)
   end
   local removed = ns.GatherData:ClearNodes(target)
   RefreshCurrentGatherLayer()
+  NotifyUI()
   if zoneOnly then
     ns.Print(string.format("cleared %d saved gathering node(s) from current map.", removed))
   else
