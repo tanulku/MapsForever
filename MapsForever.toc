@@ -2,7 +2,8 @@
 ## Title: |cffd93a3aMaps|r |cffe7c45bForever|r
 ## Notes: Standalone floating World Map, Open-World Cave & Mine Maps, and floor-by-floor Dungeon Maps with boss & rare markers for WoW Forever. Type |cffffd100/maps|r to toggle or |cffffd100/maps settings|r for options.
 ## Author: tanulku
-## Version: 1.0.0
+## Version: @project-version@
+## X-Curse-Project-ID: 1914391
 ## SavedVariables: MapsForeverDB
 ## IconTexture: Interface\AddOns\MapsForever\Media\icon
 ## AddonCompartmentFunc: MapsForever_OnCompartmentClick
