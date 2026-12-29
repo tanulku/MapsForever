@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 - Cleanup, Minimap Ring & Hygiene (2026-12-29)
+
+### Changed & Cleaned Up
+- **Minimap Button Spacing (`Core.lua`, `Minimap.lua`):** Changed default `minimapAngle` to `175` to sit collision-free across the Forever addon ring.
+- **Map & Gather Cleanup (`WorldMap.lua`, `DungeonRenderer.lua`, `GatherData.lua`, `DungeonData.lua`):** Reused scratch tables, cached difficulty labels, gated outdoor cave checks, deduplicated `UpdateCavePlayerPinOnly` and `F.SyncFollowPlayerMap`, added `TRILINEAR` filtering on dungeon art, removed unreachable pin-drag scaffolding and empty dungeon stubs, and updated `.toc` and help text.
+- **Repo Hygiene:** Normalized tracked file modes to `100644` (`core.filemode = false`) and upgraded CI to `actions/checkout@v5`.
+
 ## 1.0.1 - Coexistence, Layering & Performance Fixes (2026-12-29)
 
 ### Fixed & Optimized
